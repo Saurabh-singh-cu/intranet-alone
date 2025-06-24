@@ -262,6 +262,12 @@ const NavBar = ({ isLoggedIn, onLogout }) => {
         allowedRoles: ["Student Secretary"],
       },
       {
+        path: "/mark-attendance",
+        name: "Event Attandence",
+        icon: <MdCoPresent />,
+        allowedRoles: ["Student Secretary"],
+      },
+      {
         path: "/registered-members-list",
         name: "Registered Members",
         icon: <FaUsers />,
@@ -364,15 +370,15 @@ const NavBar = ({ isLoggedIn, onLogout }) => {
 
   // Handle Register Now button click - show modal instead of redirect
   const handleRegisterNowClick = () => {
-    setIsRegisterModalOpen(false);
+    // setIsRegisterModalOpen(true);
     navigate("/Register-New-Entity");
   };
 
   // Handle Join Now button click - redirect to join-now page
   const handleJoinNowClick = () => {
-    // setActiveTab("joinnow");
-    // navigate("/join-now");
-    setIsJoinModalOpen(true);
+    setActiveTab("joinnow");
+    navigate("/join-now");
+    // setIsJoinModalOpen(true);
   };
 
   const items = [

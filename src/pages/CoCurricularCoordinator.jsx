@@ -123,7 +123,7 @@ const CoCurricularCoordinator = () => {
     },
     {
       id: 3,
-      title: "Regularly",
+      title: "Regular",
       description: "Ongoing activities and programs",
       count: 0,
       color: "#059669",

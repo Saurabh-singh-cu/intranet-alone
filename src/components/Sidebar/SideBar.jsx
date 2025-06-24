@@ -21,6 +21,7 @@ import {
 import {
   MdChecklist,
   MdCloudUpload,
+  MdCoPresent,
   MdEmail,
   MdEmojiEvents,
   MdEventNote,
@@ -177,6 +178,12 @@ const routes = [
     icon: <AiFillNotification />,
     allowedRoles: ["Admin"],
   },
+  {
+    path: "/event-attendance-list",
+    name: "Event Attendance List",
+    icon: <AiFillNotification />,
+    allowedRoles: ["Admin"],
+  },
 
   {
     path: "/student-secretary-dashboard",
@@ -184,12 +191,12 @@ const routes = [
     icon: <MdOutlineDashboardCustomize />,
     allowedRoles: ["Student Secretary"],
   },
-  // {
-  //   path: "/grouped-events-by-entity-form",
-  //   name: "Club Nomination Form",
-  //   icon: <FaTrophy />,
-  //   allowedRoles: ["Student Secretary"],
-  // },
+  {
+    path: "/mark-attendance",
+    name: "Event Attendance",
+    icon: <MdCoPresent />,
+    allowedRoles: ["Student Secretary"],
+  },
 
   {
     path: "/",

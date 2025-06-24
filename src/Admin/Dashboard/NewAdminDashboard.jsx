@@ -1,33 +1,37 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import styles from "./NewAdminDashboard.module.css"
-import apiClient from "../../config/apiClient"
+import { useState, useEffect, useMemo } from "react";
+import styles from "./NewAdminDashboard.module.css";
+import apiClient from "../../config/apiClient";
+import ProposedCalender from "./ProposedCalender";
 
 // Event Detail Drawer Component
 const EventDetailDrawer = ({ isOpen, onClose, event }) => {
-  if (!isOpen || !event) return null
+  if (!isOpen || !event) return null;
 
   const formatDate = (dateString) => {
-    const date = new Date(dateString)
+    const date = new Date(dateString);
     return date.toLocaleDateString("en-US", {
       weekday: "long",
       year: "numeric",
       month: "long",
       day: "numeric",
-    })
-  }
+    });
+  };
 
   const formatCurrency = (amount) => {
     return new Intl.NumberFormat("en-IN", {
       style: "currency",
       currency: "INR",
-    }).format(amount || 0)
-  }
+    }).format(amount || 0);
+  };
 
   return (
     <div className={styles.drawerOverlay} onClick={onClose}>
-      <div className={styles.drawerContainer} onClick={(e) => e.stopPropagation()}>
+      <div
+        className={styles.drawerContainer}
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className={styles.drawerHeader}>
           <h2 className={styles.drawerTitle}>Event Details</h2>
           <button className={styles.closeButton} onClick={onClose}>
@@ -42,13 +46,17 @@ const EventDetailDrawer = ({ isOpen, onClose, event }) => {
             <div className={styles.detailGrid}>
               <div className={styles.detailItem}>
                 <label className={styles.detailLabel}>Event Name</label>
-                <div className={styles.detailValue}>{event.event_name || "N/A"}</div>
+                <div className={styles.detailValue}>
+                  {event.event_name || "N/A"}
+                </div>
               </div>
               <div className={styles.detailItem}>
                 <label className={styles.detailLabel}>Activity Type</label>
                 <div className={styles.detailValue}>
                   <span
-                    className={`${styles.activityBadge} ${styles[`activity${event.activity_type?.toLowerCase()}`]}`}
+                    className={`${styles.activityBadge} ${
+                      styles[`activity${event.activity_type?.toLowerCase()}`]
+                    }`}
                   >
                     {event.activity_type || "N/A"}
                   </span>
@@ -58,7 +66,11 @@ const EventDetailDrawer = ({ isOpen, onClose, event }) => {
                 <label className={styles.detailLabel}>Status</label>
                 <div className={styles.detailValue}>
                   <span
-                    className={`${styles.statusBadge} ${styles[`status${(event.status || "pending").toLowerCase()}`]}`}
+                    className={`${styles.statusBadge} ${
+                      styles[
+                        `status${(event.status || "pending").toLowerCase()}`
+                      ]
+                    }`}
                   >
                     {event.status || "Pending"}
                   </span>
@@ -66,7 +78,9 @@ const EventDetailDrawer = ({ isOpen, onClose, event }) => {
               </div>
               <div className={styles.detailItem}>
                 <label className={styles.detailLabel}>Proposed Budget</label>
-                <div className={styles.detailValue}>{formatCurrency(event.proposed_budget)}</div>
+                <div className={styles.detailValue}>
+                  {formatCurrency(event.proposed_budget)}
+                </div>
               </div>
             </div>
           </div>
@@ -85,16 +99,24 @@ const EventDetailDrawer = ({ isOpen, onClose, event }) => {
             <div className={styles.detailGrid}>
               <div className={styles.detailItem}>
                 <label className={styles.detailLabel}>Start Date</label>
-                <div className={styles.detailValue}>{formatDate(event.start_date)}</div>
+                <div className={styles.detailValue}>
+                  {formatDate(event.start_date)}
+                </div>
               </div>
               <div className={styles.detailItem}>
                 <label className={styles.detailLabel}>End Date</label>
-                <div className={styles.detailValue}>{formatDate(event.end_date)}</div>
+                <div className={styles.detailValue}>
+                  {formatDate(event.end_date)}
+                </div>
               </div>
               <div className={styles.detailItem}>
                 <label className={styles.detailLabel}>Duration</label>
                 <div className={styles.detailValue}>
-                  {Math.ceil((new Date(event.end_date) - new Date(event.start_date)) / (1000 * 60 * 60 * 24)) + 1} days
+                  {Math.ceil(
+                    (new Date(event.end_date) - new Date(event.start_date)) /
+                      (1000 * 60 * 60 * 24)
+                  ) + 1}{" "}
+                  days
                 </div>
               </div>
             </div>
@@ -106,19 +128,27 @@ const EventDetailDrawer = ({ isOpen, onClose, event }) => {
             <div className={styles.detailGrid}>
               <div className={styles.detailItem}>
                 <label className={styles.detailLabel}>Entity Name</label>
-                <div className={styles.detailValue}>{event.entity_name || "N/A"}</div>
+                <div className={styles.detailValue}>
+                  {event.entity_name || "N/A"}
+                </div>
               </div>
               <div className={styles.detailItem}>
                 <label className={styles.detailLabel}>Registration Name</label>
-                <div className={styles.detailValue}>{event.registeration_name || "N/A"}</div>
+                <div className={styles.detailValue}>
+                  {event.registeration_name || "N/A"}
+                </div>
               </div>
               <div className={styles.detailItem}>
                 <label className={styles.detailLabel}>Department</label>
-                <div className={styles.detailValue}>{event.department_name || "N/A"}</div>
+                <div className={styles.detailValue}>
+                  {event.department_name || "N/A"}
+                </div>
               </div>
               <div className={styles.detailItem}>
                 <label className={styles.detailLabel}>Cluster</label>
-                <div className={styles.detailValue}>{event.cluster_name || "N/A"}</div>
+                <div className={styles.detailValue}>
+                  {event.cluster_name || "N/A"}
+                </div>
               </div>
             </div>
           </div>
@@ -176,17 +206,23 @@ const EventDetailDrawer = ({ isOpen, onClose, event }) => {
             <div className={styles.detailGrid}>
               <div className={styles.detailItem}>
                 <label className={styles.detailLabel}>SDG</label>
-                <div className={styles.detailValue}>{event.sdg_name || "N/A"}</div>
+                <div className={styles.detailValue}>
+                  {event.sdg_name || "N/A"}
+                </div>
               </div>
               <div className={styles.detailItem}>
                 <label className={styles.detailLabel}>ACTED</label>
                 <div className={styles.detailValue}>
-                  {event.acted_name ? `${event.acted_name} - ${event.acted_fullform}` : "N/A"}
+                  {event.acted_name
+                    ? `${event.acted_name} - ${event.acted_fullform}`
+                    : "N/A"}
                 </div>
               </div>
               <div className={styles.detailItem}>
                 <label className={styles.detailLabel}>NSQF</label>
-                <div className={styles.detailValue}>{event.nsqf_name || "N/A"}</div>
+                <div className={styles.detailValue}>
+                  {event.nsqf_name || "N/A"}
+                </div>
               </div>
             </div>
           </div>
@@ -200,22 +236,28 @@ const EventDetailDrawer = ({ isOpen, onClose, event }) => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
 // Department Event Chart Component
 const DepartmentEventChart = ({ data, filter }) => {
-  const filteredData = data
+  const filteredData = data;
 
   return (
     <div className={styles.departmentChart}>
       <div className={styles.chartLegend}>
         <div className={styles.legendItem}>
-          <div className={styles.legendColor} style={{ backgroundColor: "#4361ee" }}></div>
+          <div
+            className={styles.legendColor}
+            style={{ backgroundColor: "#4361ee" }}
+          ></div>
           <span>Total Proposed</span>
         </div>
         <div className={styles.legendItem}>
-          <div className={styles.legendColor} style={{ backgroundColor: "#06d6a0" }}></div>
+          <div
+            className={styles.legendColor}
+            style={{ backgroundColor: "#06d6a0" }}
+          ></div>
           <span>Total Completed</span>
         </div>
       </div>
@@ -254,22 +296,28 @@ const DepartmentEventChart = ({ data, filter }) => {
         ))}
       </div>
     </div>
-  )
-}
+  );
+};
 
 // Flagship Chart Component
 const FlagshipChart = ({ data, filter }) => {
-  const filteredData = data.slice(0, 6)
+  const filteredData = data.slice(0, 6);
 
   return (
     <div className={styles.flagshipChart}>
       <div className={styles.chartLegend}>
         <div className={styles.legendItem}>
-          <div className={styles.legendColor} style={{ backgroundColor: "#ff9f1c" }}></div>
+          <div
+            className={styles.legendColor}
+            style={{ backgroundColor: "#ff9f1c" }}
+          ></div>
           <span>Flagship Events</span>
         </div>
         <div className={styles.legendItem}>
-          <div className={styles.legendColor} style={{ backgroundColor: "#118ab2" }}></div>
+          <div
+            className={styles.legendColor}
+            style={{ backgroundColor: "#118ab2" }}
+          ></div>
           <span>Regular Events</span>
         </div>
       </div>
@@ -308,8 +356,8 @@ const FlagshipChart = ({ data, filter }) => {
         ))}
       </div>
     </div>
-  )
-}
+  );
+};
 
 // Notification Panel Component
 const NotificationPanel = ({ notifications }) => {
@@ -325,59 +373,66 @@ const NotificationPanel = ({ notifications }) => {
         </div>
       ))}
     </div>
-  )
-}
+  );
+};
 
 // Enhanced Calendar Component
 const EnhancedCalendar = ({ events }) => {
-  const [currentMonth, setCurrentMonth] = useState(new Date())
+  const [currentMonth, setCurrentMonth] = useState(new Date());
 
   const formatDate = (date) => {
-    const options = { weekday: "short", day: "numeric", month: "short" }
-    return new Date(date).toLocaleDateString("en-US", options)
-  }
+    const options = { weekday: "short", day: "numeric", month: "short" };
+    return new Date(date).toLocaleDateString("en-US", options);
+  };
 
   const getMonthName = (date) => {
-    return date.toLocaleDateString("en-US", { month: "long", year: "numeric" })
-  }
+    return date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  };
 
   const prevMonth = () => {
-    setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1))
-  }
+    setCurrentMonth(
+      new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1)
+    );
+  };
 
   const nextMonth = () => {
-    setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1))
-  }
+    setCurrentMonth(
+      new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1)
+    );
+  };
 
   const filteredEvents = events.filter((event) => {
-    const eventDate = new Date(event.date)
-    return eventDate.getMonth() === currentMonth.getMonth() && eventDate.getFullYear() === currentMonth.getFullYear()
-  })
+    const eventDate = new Date(event.date);
+    return (
+      eventDate.getMonth() === currentMonth.getMonth() &&
+      eventDate.getFullYear() === currentMonth.getFullYear()
+    );
+  });
 
   const getDaysInMonth = (date) => {
-    const year = date.getFullYear()
-    const month = date.getMonth()
-    const daysInMonth = new Date(year, month + 1, 0).getDate()
+    const year = date.getFullYear();
+    const month = date.getMonth();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-    const days = []
+    const days = [];
     for (let i = 1; i <= daysInMonth; i++) {
-      const dayDate = new Date(year, month, i)
+      const dayDate = new Date(year, month, i);
       days.push({
         date: dayDate,
         dayOfWeek: dayDate.toLocaleDateString("en-US", { weekday: "short" }),
         dayOfMonth: i,
         hasEvent: filteredEvents.some((event) => {
-          const eventDate = new Date(event.date)
-          return eventDate.getDate() === i
+          const eventDate = new Date(event.date);
+          return eventDate.getDate() === i;
         }),
-      })
+      });
     }
 
-    return days
-  }
+    return days;
+  };
 
-  const days = getDaysInMonth(currentMonth)
-  const dayHeaders = ["S", "M", "T", "W", "T", "F", "S"]
+  const days = getDaysInMonth(currentMonth);
+  const dayHeaders = ["S", "M", "T", "W", "T", "F", "S"];
 
   return (
     <div className={styles.calendarContainer}>
@@ -401,7 +456,12 @@ const EnhancedCalendar = ({ events }) => {
 
       <div className={styles.calendarDays}>
         {days.map((day, index) => (
-          <div key={index} className={`${styles.calendarDay} ${day.hasEvent ? styles.hasEvent : ""}`}>
+          <div
+            key={index}
+            className={`${styles.calendarDay} ${
+              day.hasEvent ? styles.hasEvent : ""
+            }`}
+          >
             <div className={styles.dayInfo}>
               <span className={styles.dayOfMonth}>{day.dayOfMonth}</span>
             </div>
@@ -415,10 +475,16 @@ const EnhancedCalendar = ({ events }) => {
           filteredEvents.map((event, index) => (
             <div key={index} className={styles.calendarEvent}>
               <div className={styles.eventDate}>{formatDate(event.date)}</div>
-              <div className={styles.eventTitle}>{Array.isArray(event.title) ? event.title[0] : event.title}</div>
+              <div className={styles.eventTitle}>
+                {Array.isArray(event.title) ? event.title[0] : event.title}
+              </div>
               <span
                 className={`${styles.eventType} ${
-                  styles[`eventType${event.type.charAt(0).toUpperCase() + event.type.slice(1)}`]
+                  styles[
+                    `eventType${
+                      event.type.charAt(0).toUpperCase() + event.type.slice(1)
+                    }`
+                  ]
                 }`}
               >
                 {event.type.charAt(0).toUpperCase() + event.type.slice(1)}
@@ -430,44 +496,54 @@ const EnhancedCalendar = ({ events }) => {
         )}
       </div>
     </div>
-  )
-}
+  );
+};
 
 // Stat Card Component
 const StatCard = ({ title, value, icon, color }) => {
   const getIconComponent = (iconName) => {
     return (
-      <div className={`${styles.statIcon} ${styles[`statIcon${color.charAt(0).toUpperCase() + color.slice(1)}`]}`}>
+      <div
+        className={`${styles.statIcon} ${
+          styles[`statIcon${color.charAt(0).toUpperCase() + color.slice(1)}`]
+        }`}
+      >
         {iconName}
       </div>
-    )
-  }
+    );
+  };
 
   return (
-    <div className={`${styles.statCard} ${styles[`statCard${color.charAt(0).toUpperCase() + color.slice(1)}`]}`}>
+    <div
+      className={`${styles.statCard} ${
+        styles[`statCard${color.charAt(0).toUpperCase() + color.slice(1)}`]
+      }`}
+    >
       <div className={styles.statContent}>
         <h3 className={styles.statTitle}>{title}</h3>
         <div className={styles.statValue}>{value}</div>
       </div>
       {getIconComponent(icon)}
     </div>
-  )
-}
+  );
+};
 
 // PieChart Component
 const PieChart = ({ data, title }) => {
-  const total = data.reduce((sum, item) => sum + item.value, 0)
+  const total = data.reduce((sum, item) => sum + item.value, 0);
 
-  let gradientString = ""
-  let currentPercentage = 0
+  let gradientString = "";
+  let currentPercentage = 0;
 
   data.forEach((item) => {
-    const percentage = (item.value / total) * 100
-    gradientString += `${item.color} ${currentPercentage}% ${currentPercentage + percentage}%, `
-    currentPercentage += percentage
-  })
+    const percentage = (item.value / total) * 100;
+    gradientString += `${item.color} ${currentPercentage}% ${
+      currentPercentage + percentage
+    }%, `;
+    currentPercentage += percentage;
+  });
 
-  gradientString = gradientString.slice(0, -2)
+  gradientString = gradientString.slice(0, -2);
 
   return (
     <div className={styles.pieChartContainer}>
@@ -481,7 +557,10 @@ const PieChart = ({ data, title }) => {
       <div className={styles.pieChartLegend}>
         {data.map((item) => (
           <div key={item.label} className={styles.legendItem}>
-            <div className={styles.legendColor} style={{ backgroundColor: item.color }}></div>
+            <div
+              className={styles.legendColor}
+              style={{ backgroundColor: item.color }}
+            ></div>
             <span>
               {item.label} ({Math.round((item.value / total) * 100)}%)
             </span>
@@ -489,13 +568,13 @@ const PieChart = ({ data, title }) => {
         ))}
       </div>
     </div>
-  )
-}
+  );
+};
 
 // Line and Bar Chart Component
 const LineBarChart = ({ data, title }) => {
-  const maxBarValue = Math.max(...data.map((item) => item.barValue))
-  const maxLineValue = Math.max(...data.map((item) => item.lineValue))
+  const maxBarValue = Math.max(...data.map((item) => item.barValue));
+  const maxLineValue = Math.max(...data.map((item) => item.lineValue));
 
   return (
     <div className={styles.lineBarChartContainer}>
@@ -512,11 +591,17 @@ const LineBarChart = ({ data, title }) => {
         <div className={styles.chartContent}>
           {data.map((item, index) => (
             <div key={index} className={styles.chartColumn}>
-              <div className={styles.linePoint} style={{ bottom: `${(item.lineValue / 25) * 100}%` }}>
+              <div
+                className={styles.linePoint}
+                style={{ bottom: `${(item.lineValue / 25) * 100}%` }}
+              >
                 <div className={styles.linePointDot}></div>
                 <div className={styles.lineValue}>{item.lineValue}%</div>
               </div>
-              <div className={styles.barColumn} style={{ height: `${(item.barValue / maxBarValue) * 80}%` }}>
+              <div
+                className={styles.barColumn}
+                style={{ height: `${(item.barValue / maxBarValue) * 80}%` }}
+              >
                 <div className={styles.barValue}>{item.barValue}</div>
               </div>
               <div className={styles.columnLabel}>{item.label}</div>
@@ -526,7 +611,10 @@ const LineBarChart = ({ data, title }) => {
       </div>
       <div className={styles.chartLegend}>
         <div className={styles.legendItem}>
-          <div className={styles.legendColor} style={{ backgroundColor: "#4361ee" }}></div>
+          <div
+            className={styles.legendColor}
+            style={{ backgroundColor: "#4361ee" }}
+          ></div>
           <span>Quantity</span>
         </div>
         <div className={styles.legendItem}>
@@ -535,12 +623,14 @@ const LineBarChart = ({ data, title }) => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
 // Stacked Bar Chart Component
 const StackedBarChart = ({ data, title }) => {
-  const maxTotal = Math.max(...data.map((item) => item.values.reduce((sum, val) => sum + val, 0)))
+  const maxTotal = Math.max(
+    ...data.map((item) => item.values.reduce((sum, val) => sum + val, 0))
+  );
 
   return (
     <div className={styles.stackedBarChartContainer}>
@@ -578,18 +668,21 @@ const StackedBarChart = ({ data, title }) => {
       <div className={styles.chartLegend}>
         {data[0].labels.map((label, index) => (
           <div key={index} className={styles.legendItem}>
-            <div className={styles.legendColor} style={{ backgroundColor: data[0].colors[index] }}></div>
+            <div
+              className={styles.legendColor}
+              style={{ backgroundColor: data[0].colors[index] }}
+            ></div>
             <span>{label}</span>
           </div>
         ))}
       </div>
     </div>
-  )
-}
+  );
+};
 
 // Progress Bar Component
 const ProgressBar = ({ value, max, label, color }) => {
-  const percentage = (value / max) * 100
+  const percentage = (value / max) * 100;
 
   return (
     <div className={styles.progressBarContainer}>
@@ -609,8 +702,8 @@ const ProgressBar = ({ value, max, label, color }) => {
         ></div>
       </div>
     </div>
-  )
-}
+  );
+};
 
 // Data Table Component
 const DataTable = ({ data, columns }) => {
@@ -628,15 +721,17 @@ const DataTable = ({ data, columns }) => {
           {data.map((row, rowIndex) => (
             <tr key={rowIndex}>
               {columns.map((column, colIndex) => (
-                <td key={colIndex}>{column.render ? column.render(row) : row[column.accessor]}</td>
+                <td key={colIndex}>
+                  {column.render ? column.render(row) : row[column.accessor]}
+                </td>
               ))}
             </tr>
           ))}
         </tbody>
       </table>
     </div>
-  )
-}
+  );
+};
 
 // Main Dashboard Component
 const NewAdminDashboard = () => {
@@ -648,14 +743,14 @@ const NewAdminDashboard = () => {
     totalNews: 0,
     totalSecretary: 0,
     totalFaculty: 0,
-  })
+  });
 
   const [entityCounts, setEntityCounts] = useState({
     club: 0,
     departmentSociety: 0,
     professionalSociety: 0,
     community: 0,
-  })
+  });
 
   const [configData, setConfigData] = useState({
     entityTypes: [],
@@ -666,75 +761,114 @@ const NewAdminDashboard = () => {
     genders: [],
     titles: [],
     designations: [],
-  })
+  });
 
   const [activityData, setActivityData] = useState({
     entityRequests: 0,
     registeredEntities: 0,
     eventPublishRequests: 0,
-  })
+  });
 
-  const [calendarEvents, setCalendarEvents] = useState([])
-  const [activeTab, setActiveTab] = useState("overview")
-  const [departmentFilter, setDepartmentFilter] = useState("monthly")
-  const [flagshipFilter, setFlagshipFilter] = useState("monthly")
-  const [proposedCalender, setProposedCalendar] = useState([])
-  const [loading, setLoading] = useState(false)
+  const [calendarEvents, setCalendarEvents] = useState([]);
+  const [activeTab, setActiveTab] = useState("overview");
+  const [departmentFilter, setDepartmentFilter] = useState("monthly");
+  const [flagshipFilter, setFlagshipFilter] = useState("monthly");
+  const [proposedCalender, setProposedCalendar] = useState([]);
+  const [loading, setLoading] = useState(false);
   const [deleting, setDeleting] = useState(null);
   const [userCount1, setUserCount1] = useState([]);
+  const [chartType, setChartType] = useState("bar");
+  const [chartView, setChartView] = useState("count");
+  const [selectedDepartment, setSelectedDepartment] = useState("all");
 
   // Drawer state
-  const [drawerOpen, setDrawerOpen] = useState(false)
-  const [selectedEvent, setSelectedEvent] = useState(null)
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [selectedEvent, setSelectedEvent] = useState(null);
+
+  const departmentStats = useMemo(() => {
+    const stats = {};
+    proposedCalender.forEach((event) => {
+      const dept = event.department_name || "Unknown";
+      stats[dept] = (stats[dept] || 0) + 1;
+    });
+    return stats;
+  }, [proposedCalender]);
+
+  // Department budget analysis
+  const departmentBudgetStats = useMemo(() => {
+    const budgetStats = {};
+    proposedCalender.forEach((event) => {
+      const dept = event.department_name || "Unknown";
+      const budget = parseFloat(event.proposed_budget) || 0;
+      if (!budgetStats[dept]) {
+        budgetStats[dept] = { total: 0, count: 0, average: 0 };
+      }
+      budgetStats[dept].total += budget;
+      budgetStats[dept].count += 1;
+      budgetStats[dept].average =
+        budgetStats[dept].total / budgetStats[dept].count;
+    });
+    return budgetStats;
+  }, [proposedCalender]);
 
   // Fetch entity counts
   const fetchEntityCounts = async () => {
     try {
-      const response = await apiClient.get("entity_count/")
-      const data = response.data
+      const response = await apiClient.get("entity_count/");
+      const data = response.data;
 
       const counts = {
         club: 0,
         departmentSociety: 0,
         professionalSociety: 0,
         community: 0,
-      }
+      };
 
       data.forEach((item) => {
         if (item.entity_name === "CLUB") {
-          counts.club = item.entity_count
+          counts.club = item.entity_count;
         } else if (item.entity_name === "DEPARTMENT SOCIETY") {
-          counts.departmentSociety = item.entity_count
+          counts.departmentSociety = item.entity_count;
         } else if (item.entity_name === "PROFESSIONAL SOCIETY") {
-          counts.professionalSociety = item.entity_count
+          counts.professionalSociety = item.entity_count;
         } else if (item.entity_name === "COMMUNITY") {
-          counts.community = item.entity_count
+          counts.community = item.entity_count;
         }
-      })
+      });
 
-      setEntityCounts(counts)
+      setEntityCounts(counts);
     } catch (error) {
-      console.error("Error fetching entity counts:", error)
+      console.error("Error fetching entity counts:", error);
     }
-  }
+  };
 
   // Fetch configuration data
   const fetchConfigData = async () => {
     try {
       setConfigData({
-        entityTypes: ["CLUB", "DEPARTMENT SOCIETY", "PROFESSIONAL SOCIETY", "COMMUNITY"],
+        entityTypes: [
+          "CLUB",
+          "DEPARTMENT SOCIETY",
+          "PROFESSIONAL SOCIETY",
+          "COMMUNITY",
+        ],
         roles: ["Admin", "User", "Faculty", "Student", "Secretary"],
         permissions: ["Create", "Read", "Update", "Delete", "Approve"],
-        departments: ["Computer Science", "Electrical Engineering", "Mechanical Engineering", "Civil Engineering"],
+        departments: [
+          "Computer Science",
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Civil Engineering",
+        ],
         sessions: ["2024-2025", "2023-2024", "2022-2023"],
         genders: ["Male", "Female", "Other"],
         titles: ["Mr.", "Mrs.", "Ms.", "Dr.", "Prof."],
         designations: ["Professor", "Assistant Professor", "Student", "Staff"],
-      })
+      });
     } catch (error) {
-      console.error("Error fetching config data:", error)
+      console.error("Error fetching config data:", error);
     }
-  }
+  };
 
   // Fetch mock data for demonstration
   const fetchMockData = () => {
@@ -746,13 +880,13 @@ const NewAdminDashboard = () => {
       totalNews: 42,
       totalSecretary: 15,
       totalFaculty: 65,
-    })
+    });
 
     setActivityData({
       entityRequests: 24,
       registeredEntities: 156,
       eventPublishRequests: 38,
-    })
+    });
 
     setCalendarEvents([
       {
@@ -770,18 +904,18 @@ const NewAdminDashboard = () => {
       },
       { id: 4, title: "Faculty Meeting", date: "2025-05-05", type: "meeting" },
       { id: 5, title: "Sports Event", date: "2025-05-10", type: "event" },
-    ])
-  }
+    ]);
+  };
 
-  const userCount = async() => {
-    try{
+  const userCount = async () => {
+    try {
       const response = await apiClient.get("/user_create");
       console.log(response, "USERS");
       setUserCount1(response?.data);
-    }catch(error) {
+    } catch (error) {
       console.log(error);
     }
-  }
+  };
 
   useEffect(() => {
     userCount();
@@ -789,65 +923,71 @@ const NewAdminDashboard = () => {
 
   const fetchAdminCalendar = async () => {
     try {
-      setLoading(true)
-      const response = await apiClient.get("/all-proposed-calendar/")
-      console.log(response, "ADMIN CALENDAR RESPONSE")
-      setProposedCalendar(response?.data || [])
+      setLoading(true);
+      const response = await apiClient.get("/all-proposed-calendar/");
+      console.log(response, "ADMIN CALENDAR RESPONSE");
+      setProposedCalendar(response?.data || []);
     } catch (error) {
-      console.log("Error fetching calendar:", error)
-      setProposedCalendar([])
+      console.log("Error fetching calendar:", error);
+      setProposedCalendar([]);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   const deleteProposedCalendar = async (pcId) => {
-    if (!window.confirm("Are you sure you want to delete this calendar item?")) {
-      return
+    if (
+      !window.confirm("Are you sure you want to delete this calendar item?")
+    ) {
+      return;
     }
 
     try {
-      setDeleting(pcId)
-      const response = await apiClient.delete(`/delete-proposed-calendar/${pcId}/`)
+      setDeleting(pcId);
+      const response = await apiClient.delete(
+        `/delete-proposed-calendar/${pcId}/`
+      );
 
       if (response.data.success) {
-        setProposedCalendar((prev) => prev.filter((item) => item.pc_id !== pcId))
-        alert("Calendar item deleted successfully!")
+        setProposedCalendar((prev) =>
+          prev.filter((item) => item.pc_id !== pcId)
+        );
+        alert("Calendar item deleted successfully!");
       }
     } catch (error) {
-      console.error("Error deleting calendar:", error)
-      alert("Failed to delete calendar item. Please try again.")
+      console.error("Error deleting calendar:", error);
+      alert("Failed to delete calendar item. Please try again.");
     } finally {
-      setDeleting(null)
+      setDeleting(null);
     }
-  }
+  };
 
   const formatDate = (dateString) => {
-    const date = new Date(dateString)
-    const year = date.getFullYear()
-    const month = String(date.getMonth() + 1).padStart(2, "0")
-    const day = String(date.getDate()).padStart(2, "0")
-    return `${year}-${month}-${day}`
-  }
+    const date = new Date(dateString);
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  };
 
   // Handle view event
   const handleViewEvent = (event) => {
-    setSelectedEvent(event)
-    setDrawerOpen(true)
-  }
+    setSelectedEvent(event);
+    setDrawerOpen(true);
+  };
 
   // Handle close drawer
   const handleCloseDrawer = () => {
-    setDrawerOpen(false)
-    setSelectedEvent(null)
-  }
+    setDrawerOpen(false);
+    setSelectedEvent(null);
+  };
 
   useEffect(() => {
-    fetchEntityCounts()
-    fetchConfigData()
-    fetchMockData()
-    fetchAdminCalendar()
-  }, [])
+    fetchEntityCounts();
+    fetchConfigData();
+    fetchMockData();
+    fetchAdminCalendar();
+  }, []);
 
   // Mock department event data
   const departmentEventData = [
@@ -856,7 +996,7 @@ const NewAdminDashboard = () => {
     { department: "ME", proposed: 22, completed: 17 },
     { department: "CE", proposed: 15, completed: 12 },
     { department: "IT", proposed: 20, completed: 16 },
-  ]
+  ];
 
   // Mock flagship event data
   const flagshipEventData = [
@@ -866,7 +1006,16 @@ const NewAdminDashboard = () => {
     { month: "April", flagships: 4, regular: 15 },
     { month: "May", flagships: 2, regular: 9 },
     { month: "June", flagships: 3, regular: 11 },
-  ]
+  ];
+
+  const filteredData = useMemo(() => {
+    if (selectedDepartment === "all") {
+      return proposedCalender;
+    }
+    return proposedCalender.filter(
+      (event) => event.department_name === selectedDepartment
+    );
+  }, [proposedCalender, selectedDepartment]);
 
   // Mock notifications
   const notifications = [
@@ -900,7 +1049,7 @@ const NewAdminDashboard = () => {
       message: "Dashboard will be under maintenance on Sunday",
       time: "2 days ago",
     },
-  ]
+  ];
 
   // Mock data for pie chart
   const entityTypePieData = [
@@ -908,7 +1057,7 @@ const NewAdminDashboard = () => {
     { label: "Department Societies", value: 30, color: "#06d6a0" },
     { label: "Professional Societies", value: 15, color: "#7209b7" },
     { label: "Communities", value: 10, color: "#ff9f1c" },
-  ]
+  ];
 
   // Mock data for line and bar chart
   const defectReductionData = [
@@ -920,7 +1069,7 @@ const NewAdminDashboard = () => {
     { label: "Leaks", barValue: 180, lineValue: 5 },
     { label: "Underweight", barValue: 150, lineValue: 7 },
     { label: "Overweight", barValue: 80, lineValue: 8 },
-  ]
+  ];
 
   // Mock data for stacked bar chart
   const monthlySalesData = [
@@ -960,14 +1109,14 @@ const NewAdminDashboard = () => {
       colors: ["#f8e16c", "#4cc9f0", "#4361ee", "#b5179e"],
       labels: ["Shade 1", "Shade 2", "Shade 3", "Shade 4"],
     },
-  ]
+  ];
 
   // Mock data for user status
   const userStatusData = [
     { label: "Active", value: 850, color: "#06d6a0" },
     { label: "Inactive", value: 320, color: "#ff9f1c" },
     { label: "Suspended", value: 80, color: "#e63946" },
-  ]
+  ];
 
   // Mock data for user roles
   const userRolesData = [
@@ -975,7 +1124,7 @@ const NewAdminDashboard = () => {
     { label: "Faculty", value: 65, color: "#7209b7" },
     { label: "Secretaries", value: 15, color: "#06d6a0" },
     { label: "Admins", value: 5, color: "#e63946" },
-  ]
+  ];
 
   // Mock data for user activity
   const userActivityData = [
@@ -986,7 +1135,7 @@ const NewAdminDashboard = () => {
     { date: "2025-04-05", logins: 80, registrations: 5 },
     { date: "2025-04-06", logins: 70, registrations: 3 },
     { date: "2025-04-07", logins: 140, registrations: 18 },
-  ]
+  ];
 
   // Mock data for entity table
   const entityTableData = [
@@ -1035,7 +1184,7 @@ const NewAdminDashboard = () => {
       events: 6,
       status: "Active",
     },
-  ]
+  ];
 
   // Mock data for configuration progress
   const configProgressData = [
@@ -1043,7 +1192,7 @@ const NewAdminDashboard = () => {
     { label: "Roles", value: 5, max: 8, color: "#06d6a0" },
     { label: "Permissions", value: 5, max: 5, color: "#7209b7" },
     { label: "Departments", value: 8, max: 10, color: "#ff9f1c" },
-  ]
+  ];
 
   // Mock data for system health
   const systemHealthData = [
@@ -1051,7 +1200,164 @@ const NewAdminDashboard = () => {
     { label: "Database Performance", value: 92.5, color: "#4361ee" },
     { label: "API Response Time", value: 85.3, color: "#ff9f1c" },
     { label: "Storage Usage", value: 68.7, color: "#e63946" },
-  ]
+  ];
+
+  const chartData = useMemo(() => {
+    const departments = Object.keys(departmentStats);
+    const colors = [
+      "#FF6384",
+      "#36A2EB",
+      "#FFCE56",
+      "#4BC0C0",
+      "#9966FF",
+      "#FF9F40",
+      "#FF6384",
+      "#C9CBCF",
+      "#4BC0C0",
+      "#FF6384",
+      "#36A2EB",
+      "#FFCE56",
+      "#4BC0C0",
+      "#9966FF",
+      "#FF9F40",
+    ];
+
+    let data, labels;
+
+    switch (chartView) {
+      case "budget":
+        data = departments.map(
+          (dept) => departmentBudgetStats[dept]?.total || 0
+        );
+        labels = departments;
+        break;
+      case "average_budget":
+        data = departments.map(
+          (dept) => departmentBudgetStats[dept]?.average || 0
+        );
+        labels = departments;
+        break;
+      default: // count
+        data = departments.map((dept) => departmentStats[dept] || 0);
+        labels = departments;
+    }
+
+    return {
+      labels: labels,
+      datasets: [
+        {
+          label:
+            chartView === "budget"
+              ? "Total Budget (₹)"
+              : chartView === "average_budget"
+              ? "Average Budget (₹)"
+              : "Number of Events",
+          data: data,
+          backgroundColor: colors.slice(0, departments.length),
+          borderColor: colors
+            .slice(0, departments.length)
+            .map((color) => color.replace("0.6", "1")),
+          borderWidth: 2,
+          hoverBackgroundColor: colors
+            .slice(0, departments.length)
+            .map((color) => color.replace("0.6", "0.8")),
+        },
+      ],
+    };
+  }, [departmentStats, departmentBudgetStats, chartView]);
+
+  // Chart options
+  const chartOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: "top",
+        labels: {
+          font: {
+            size: 12,
+            weight: "bold",
+          },
+          padding: 20,
+          usePointStyle: true,
+        },
+      },
+      title: {
+        display: true,
+        text: `Department-wise ${
+          chartView === "budget"
+            ? "Total Budget Analysis"
+            : chartView === "average_budget"
+            ? "Average Budget Analysis"
+            : "Event Count Analysis"
+        }`,
+        font: {
+          size: 16,
+          weight: "bold",
+        },
+        padding: {
+          top: 10,
+          bottom: 30,
+        },
+      },
+      tooltip: {
+        backgroundColor: "rgba(0, 0, 0, 0.8)",
+        titleColor: "white",
+        bodyColor: "white",
+        borderColor: "rgba(255, 255, 255, 0.2)",
+        borderWidth: 1,
+        cornerRadius: 8,
+        displayColors: true,
+        callbacks: {
+          label: function (context) {
+            const label = context.dataset.label || "";
+            const value = context.parsed.y || context.parsed;
+            if (chartView === "budget" || chartView === "average_budget") {
+              return `${label}: ₹${value.toLocaleString("en-IN")}`;
+            }
+            return `${label}: ${value} events`;
+          },
+        },
+      },
+    },
+    scales:
+      chartType === "bar"
+        ? {
+            y: {
+              beginAtZero: true,
+              grid: {
+                color: "rgba(0, 0, 0, 0.1)",
+              },
+              ticks: {
+                font: {
+                  size: 11,
+                },
+                callback: function (value) {
+                  if (
+                    chartView === "budget" ||
+                    chartView === "average_budget"
+                  ) {
+                    return "₹" + value.toLocaleString("en-IN");
+                  }
+                  return value;
+                },
+              },
+            },
+            x: {
+              grid: {
+                display: false,
+              },
+              ticks: {
+                font: {
+                  size: 11,
+                },
+                maxRotation: 45,
+                minRotation: 0,
+              },
+            },
+          }
+        : {},
+  };
 
   // Render tab content with the new layout
   const renderTabContent = () => {
@@ -1061,7 +1367,12 @@ const NewAdminDashboard = () => {
           <div className={styles.overviewLayout}>
             <div className={styles.mainContentArea}>
               <div className={styles.statsGrid}>
-                <StatCard title="USERS" value={userCount1?.length} icon="👥" color="blue" />
+                <StatCard
+                  title="USERS"
+                  value={userCount1?.length}
+                  icon="👥"
+                  color="blue"
+                />
                 <StatCard title="EVENTS" value={"1"} icon="📅" color="green" />
                 <StatCard
                   title="ENTITIES"
@@ -1091,7 +1402,10 @@ const NewAdminDashboard = () => {
                       </select>
                     </div>
                   </div>
-                  <DepartmentEventChart data={departmentEventData} filter={departmentFilter} />
+                  <DepartmentEventChart
+                    data={departmentEventData}
+                    filter={departmentFilter}
+                  />
                 </div>
               </div>
             </div>
@@ -1120,7 +1434,10 @@ const NewAdminDashboard = () => {
                     </select>
                   </div>
                 </div>
-                <FlagshipChart data={flagshipEventData} filter={flagshipFilter} />
+                <FlagshipChart
+                  data={flagshipEventData}
+                  filter={flagshipFilter}
+                />
               </div>
               <div className={styles.columnCard}>
                 <h3>Notifications</h3>
@@ -1129,140 +1446,13 @@ const NewAdminDashboard = () => {
             </div>
           </div>
         </>
-      )
+      );
     } else if (activeTab === "proposedcalender") {
       return (
         <>
-          <div >
-            <div className={styles.twoColumnSectionPro}>
-              <div className={styles.columnCard}>
-                <div className={styles.chartHeader}>
-                  <h3>Proposed Calendar</h3>
-                </div>
-                <div>
-                  <div className={styles.tableContainer}>
-                    <table className={styles.calendarDataTable}>
-                      <thead>
-                        <tr>
-                          <th>S.No</th>
-                          <th>Event Name</th>
-                          <th>Activity Type</th>
-                          <th>Start Date</th>
-                          <th>End Date</th>
-                          <th>Budget</th>
-                          <th>Status</th>
-                          <th>Entity</th>
-                          <th>Department</th>
-                          <th>Secretary</th>
-                          <th>Faculty Advisory</th>
-                          <th>SDG</th>
-                          <th>Actions</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {proposedCalender &&
-                          proposedCalender.map((event, index) => (
-                            <tr key={event.pc_id || index}>
-                              <td className={styles.idCell}>{index + 1}</td>
-                              <td className={styles.eventTitleCell}>
-                                <div className={styles.eventTitle}>{event.event_name || "Untitled Event"}</div>
-                                {event.description && (
-                                  <div className={styles.eventDescription}>
-                                    {event.description.length > 80
-                                      ? `${event.description.substring(0, 80)}...`
-                                      : event.description}
-                                  </div>
-                                )}
-                              </td>
-                              <td className={styles.activityTypeCell}>
-                                <span
-                                  className={`${styles.activityBadge} ${
-                                    styles[`activity${event.activity_type?.toLowerCase()}`]
-                                  }`}
-                                >
-                                  {event.activity_type || "N/A"}
-                                </span>
-                              </td>
-                              <td className={styles.dateCell}>{formatDate(event.start_date)}</td>
-                              <td className={styles.dateCell}>{formatDate(event.end_date)}</td>
-                              <td className={styles.budgetCell}>{event.proposed_budget}</td>
-                              <td className={styles.statusCell}>
-                                <span
-                                  className={`${styles.statusBadge} ${
-                                    styles[`status${(event.status || "pending").toLowerCase()}`]
-                                  }`}
-                                >
-                                  {event.status || "Pending"}
-                                </span>
-                              </td>
-                              <td className={styles.entityCell}>
-                                <div className={styles.entityInfo}>
-                                  <div className={styles.entityName}>{event.entity_name || "N/A"}</div>
-                                  <div className={styles.registrationName}>{event.registeration_name || ""}</div>
-                                </div>
-                              </td>
-                              <td className={styles.departmentCell}>
-                                <div className={styles.departmentInfo}>
-                                  <div className={styles.departmentName}>{event.department_name || "N/A"}</div>
-                                  <div className={styles.clusterName}>{event.cluster_name || ""}</div>
-                                </div>
-                              </td>
-                              <td className={styles.contactCell}>
-                                <div className={styles.contactInfo}>
-                                  <div className={styles.contactName}>{event.Secretary_Name || "N/A"}</div>
-                                  <div className={styles.contactEmail}>{event.Secretary_Email || ""}</div>
-                                  <div className={styles.contactMobile}>{event.Secretary_Mobile || ""}</div>
-                                </div>
-                              </td>
-                              <td className={styles.contactCell}>
-                                <div className={styles.contactInfo}>
-                                  <div className={styles.contactName}>{event.Faculty_Advisory_Name || "N/A"}</div>
-                                  <div className={styles.contactEmail}>{event.Faculty_Advisory_Email || ""}</div>
-                                  <div className={styles.contactMobile}>{event.Faculty_Advisory_Mobile || ""}</div>
-                                  {event.Faculty_Advisory_Empcode && (
-                                    <div className={styles.empCode}>Emp: {event.Faculty_Advisory_Empcode}</div>
-                                  )}
-                                </div>
-                              </td>
-                              <td className={styles.sdgCell}>
-                                <div className={styles.sdgInfo}>
-                                  <div className={styles.sdgName}>{event.sdg_name || "N/A"}</div>
-                                  <div className={styles.actedName}>
-                                    {event.acted_name ? `${event.acted_name} - ${event.acted_fullform}` : ""}
-                                  </div>
-                                  <div className={styles.nsqfName}>{event.nsqf_name || ""}</div>
-                                </div>
-                              </td>
-                              <td className={styles.actionsCell}>
-                                <div className={styles.tableActions}>
-                                  <button
-                                    className={styles.viewButton}
-                                    onClick={() => handleViewEvent(event)}
-                                    title="View Event Details"
-                                  >
-                                    👁️ View
-                                  </button>
-                                  <button
-                                    className={styles.deleteButton}
-                                    onClick={() => deleteProposedCalendar(event.pc_id)}
-                                    disabled={deleting === event.pc_id}
-                                    title="Delete Event"
-                                  >
-                                    {deleting === event.pc_id ? "..." : "🗑️ Delete"}
-                                  </button>
-                                </div>
-                              </td>
-                            </tr>
-                          ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <ProposedCalender show="first" />
         </>
-      )
+      );
     } else if (activeTab === "entities") {
       return (
         <div className={styles.regularTabContent}>
@@ -1272,15 +1462,30 @@ const NewAdminDashboard = () => {
           </div>
 
           <div className={styles.statsGrid}>
-            <StatCard title="Clubs" value={entityCounts.club} icon="👥" color="blue" />
-            <StatCard title="Department Societies" value={entityCounts.departmentSociety} icon="📚" color="green" />
+            <StatCard
+              title="Clubs"
+              value={entityCounts.club}
+              icon="👥"
+              color="blue"
+            />
+            <StatCard
+              title="Department Societies"
+              value={entityCounts.departmentSociety}
+              icon="📚"
+              color="green"
+            />
             <StatCard
               title="Professional Societies"
               value={entityCounts.professionalSociety}
               icon="📋"
               color="purple"
             />
-            <StatCard title="Communities" value={entityCounts.community} icon="👥" color="orange" />
+            <StatCard
+              title="Communities"
+              value={entityCounts.community}
+              icon="👥"
+              color="orange"
+            />
           </div>
 
           <div className={styles.twoColumnSection}>
@@ -1290,14 +1495,20 @@ const NewAdminDashboard = () => {
             </div>
             <div className={styles.columnCard}>
               <h3>Entity Growth</h3>
-              <LineBarChart data={defectReductionData} title="Entity Growth & Reduction" />
+              <LineBarChart
+                data={defectReductionData}
+                title="Entity Growth & Reduction"
+              />
             </div>
           </div>
 
           <div className={styles.chartSection}>
             <div className={styles.chartCard}>
               <h3>Monthly Entity Activity</h3>
-              <StackedBarChart data={monthlySalesData} title="Monthly Entity Activity" />
+              <StackedBarChart
+                data={monthlySalesData}
+                title="Monthly Entity Activity"
+              />
             </div>
           </div>
 
@@ -1317,7 +1528,13 @@ const NewAdminDashboard = () => {
                     header: "Status",
                     accessor: "status",
                     render: (row) => (
-                      <span className={`${styles.statusBadge} ${styles[`status${row.status}`]}`}>{row.status}</span>
+                      <span
+                        className={`${styles.statusBadge} ${
+                          styles[`status${row.status}`]
+                        }`}
+                      >
+                        {row.status}
+                      </span>
                     ),
                   },
                   {
@@ -1325,8 +1542,12 @@ const NewAdminDashboard = () => {
                     accessor: "",
                     render: (row) => (
                       <div className={styles.tableActions}>
-                        <button className={styles.actionButtonSmall}>View</button>
-                        <button className={styles.actionButtonSmall}>Edit</button>
+                        <button className={styles.actionButtonSmall}>
+                          View
+                        </button>
+                        <button className={styles.actionButtonSmall}>
+                          Edit
+                        </button>
                       </div>
                     ),
                   },
@@ -1335,7 +1556,7 @@ const NewAdminDashboard = () => {
             </div>
           </div>
         </div>
-      )
+      );
     } else if (activeTab === "users") {
       return (
         <div className={styles.regularTabContent}>
@@ -1345,10 +1566,30 @@ const NewAdminDashboard = () => {
           </div>
 
           <div className={styles.statsGrid}>
-            <StatCard title="Total Users" value={userData.totalUsers} icon="👥" color="blue" />
-            <StatCard title="Faculty" value={userData.totalFaculty} icon="📚" color="red" />
-            <StatCard title="Secretary" value={userData.totalSecretary} icon="📋" color="green" />
-            <StatCard title="News" value={userData.totalNews} icon="📰" color="purple" />
+            <StatCard
+              title="Total Users"
+              value={userData.totalUsers}
+              icon="👥"
+              color="blue"
+            />
+            <StatCard
+              title="Faculty"
+              value={userData.totalFaculty}
+              icon="📚"
+              color="red"
+            />
+            <StatCard
+              title="Secretary"
+              value={userData.totalSecretary}
+              icon="📋"
+              color="green"
+            />
+            <StatCard
+              title="News"
+              value={userData.totalNews}
+              icon="📰"
+              color="purple"
+            />
           </div>
 
           <div className={styles.twoColumnSection}>
@@ -1386,7 +1627,9 @@ const NewAdminDashboard = () => {
                             backgroundColor: "#06d6a0",
                           }}
                         >
-                          <div className={styles.barValue}>{item.registrations}</div>
+                          <div className={styles.barValue}>
+                            {item.registrations}
+                          </div>
                         </div>
                         <div className={styles.columnLabel}>
                           {new Date(item.date).toLocaleDateString("en-US", {
@@ -1399,11 +1642,17 @@ const NewAdminDashboard = () => {
                 </div>
                 <div className={styles.chartLegend}>
                   <div className={styles.legendItem}>
-                    <div className={styles.legendColor} style={{ backgroundColor: "#4361ee" }}></div>
+                    <div
+                      className={styles.legendColor}
+                      style={{ backgroundColor: "#4361ee" }}
+                    ></div>
                     <span>Logins</span>
                   </div>
                   <div className={styles.legendItem}>
-                    <div className={styles.legendColor} style={{ backgroundColor: "#06d6a0" }}></div>
+                    <div
+                      className={styles.legendColor}
+                      style={{ backgroundColor: "#06d6a0" }}
+                    ></div>
                     <span>New Registrations</span>
                   </div>
                 </div>
@@ -1467,7 +1716,13 @@ const NewAdminDashboard = () => {
                     header: "Status",
                     accessor: "status",
                     render: (row) => (
-                      <span className={`${styles.statusBadge} ${styles[`status${row.status}`]}`}>{row.status}</span>
+                      <span
+                        className={`${styles.statusBadge} ${
+                          styles[`status${row.status}`]
+                        }`}
+                      >
+                        {row.status}
+                      </span>
                     ),
                   },
                   {
@@ -1475,8 +1730,12 @@ const NewAdminDashboard = () => {
                     accessor: "",
                     render: (row) => (
                       <div className={styles.tableActions}>
-                        <button className={styles.actionButtonSmall}>View</button>
-                        <button className={styles.actionButtonSmall}>Edit</button>
+                        <button className={styles.actionButtonSmall}>
+                          View
+                        </button>
+                        <button className={styles.actionButtonSmall}>
+                          Edit
+                        </button>
                       </div>
                     ),
                   },
@@ -1485,7 +1744,7 @@ const NewAdminDashboard = () => {
             </div>
           </div>
         </div>
-      )
+      );
     } else if (activeTab === "config") {
       return (
         <div className={styles.regularTabContent}>
@@ -1494,10 +1753,30 @@ const NewAdminDashboard = () => {
           </div>
 
           <div className={styles.statsGrid}>
-            <StatCard title="Entity Types" value={configData.entityTypes.length} icon="🏢" color="blue" />
-            <StatCard title="Roles" value={configData.roles.length} icon="👤" color="green" />
-            <StatCard title="Departments" value={configData.departments.length} icon="🏫" color="purple" />
-            <StatCard title="Sessions" value={configData.sessions.length} icon="📅" color="orange" />
+            <StatCard
+              title="Entity Types"
+              value={configData.entityTypes.length}
+              icon="🏢"
+              color="blue"
+            />
+            <StatCard
+              title="Roles"
+              value={configData.roles.length}
+              icon="👤"
+              color="green"
+            />
+            <StatCard
+              title="Departments"
+              value={configData.departments.length}
+              icon="🏫"
+              color="purple"
+            />
+            <StatCard
+              title="Sessions"
+              value={configData.sessions.length}
+              icon="📅"
+              color="orange"
+            />
           </div>
 
           <div className={styles.twoColumnSection}>
@@ -1505,7 +1784,13 @@ const NewAdminDashboard = () => {
               <h3>Configuration Progress</h3>
               <div className={styles.progressSection}>
                 {configProgressData.map((item, index) => (
-                  <ProgressBar key={index} value={item.value} max={item.max} label={item.label} color={item.color} />
+                  <ProgressBar
+                    key={index}
+                    value={item.value}
+                    max={item.max}
+                    label={item.label}
+                    color={item.color}
+                  />
                 ))}
               </div>
             </div>
@@ -1513,7 +1798,13 @@ const NewAdminDashboard = () => {
               <h3>System Health</h3>
               <div className={styles.progressSection}>
                 {systemHealthData.map((item, index) => (
-                  <ProgressBar key={index} value={item.value} max={100} label={item.label} color={item.color} />
+                  <ProgressBar
+                    key={index}
+                    value={item.value}
+                    max={100}
+                    label={item.label}
+                    color={item.color}
+                  />
                 ))}
               </div>
             </div>
@@ -1530,7 +1821,9 @@ const NewAdminDashboard = () => {
                   </div>
                 ))}
               </div>
-              <button className={styles.configAddButton}>+ Add Entity Type</button>
+              <button className={styles.configAddButton}>
+                + Add Entity Type
+              </button>
             </div>
             <div className={styles.configPanel}>
               <h3 className={styles.configTitle}>Roles</h3>
@@ -1554,7 +1847,9 @@ const NewAdminDashboard = () => {
                   </div>
                 ))}
               </div>
-              <button className={styles.configAddButton}>+ Add Department</button>
+              <button className={styles.configAddButton}>
+                + Add Department
+              </button>
             </div>
             <div className={styles.configPanel}>
               <h3 className={styles.configTitle}>Sessions</h3>
@@ -1570,9 +1865,9 @@ const NewAdminDashboard = () => {
             </div>
           </div>
         </div>
-      )
+      );
     }
-  }
+  };
 
   return (
     <div className={styles.dashboardContainer}>
@@ -1580,31 +1875,41 @@ const NewAdminDashboard = () => {
         <h1 className={styles.dashboardTitle}>Admin Dashboard</h1>
         <div className={styles.tabsContainer}>
           <button
-            className={`${styles.tabButton} ${activeTab === "overview" ? styles.activeTab : ""}`}
+            className={`${styles.tabButton} ${
+              activeTab === "overview" ? styles.activeTab : ""
+            }`}
             onClick={() => setActiveTab("overview")}
           >
             Overview
           </button>
           <button
-            className={`${styles.tabButton} ${activeTab === "proposedcalender" ? styles.activeTab : ""}`}
+            className={`${styles.tabButton} ${
+              activeTab === "proposedcalender" ? styles.activeTab : ""
+            }`}
             onClick={() => setActiveTab("proposedcalender")}
           >
             Proposed Calendar
           </button>
           <button
-            className={`${styles.tabButton} ${activeTab === "entities" ? styles.activeTab : ""}`}
+            className={`${styles.tabButton} ${
+              activeTab === "entities" ? styles.activeTab : ""
+            }`}
             onClick={() => setActiveTab("entities")}
           >
             Entities
           </button>
           <button
-            className={`${styles.tabButton} ${activeTab === "users" ? styles.activeTab : ""}`}
+            className={`${styles.tabButton} ${
+              activeTab === "users" ? styles.activeTab : ""
+            }`}
             onClick={() => setActiveTab("users")}
           >
             Users
           </button>
           <button
-            className={`${styles.tabButton} ${activeTab === "config" ? styles.activeTab : ""}`}
+            className={`${styles.tabButton} ${
+              activeTab === "config" ? styles.activeTab : ""
+            }`}
             onClick={() => setActiveTab("config")}
           >
             Configuration
@@ -1615,9 +1920,13 @@ const NewAdminDashboard = () => {
       <div className={styles.tabContent}>{renderTabContent()}</div>
 
       {/* Event Detail Drawer */}
-      <EventDetailDrawer isOpen={drawerOpen} onClose={handleCloseDrawer} event={selectedEvent} />
+      <EventDetailDrawer
+        isOpen={drawerOpen}
+        onClose={handleCloseDrawer}
+        event={selectedEvent}
+      />
     </div>
-  )
-}
+  );
+};
 
-export default NewAdminDashboard
+export default NewAdminDashboard;
