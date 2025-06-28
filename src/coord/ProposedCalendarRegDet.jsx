@@ -8,17 +8,17 @@ const ProposedCalendarRegDet = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [selectedCard, setSelectedCard] = useState(null);
-  const [activeFilter, setActiveFilter] = useState('all');
-
-
+  const [activeFilter, setActiveFilter] = useState("all");
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        setLoading(true)
+        setLoading(true);
         const user = JSON.parse(localStorage.getItem("user"));
         const departmentId = user?.department_id;
-        const response = await apiClient.get(`proposed_all_calendar_by_department/${departmentId}/`);
+        const response = await apiClient.get(
+          `proposed_all_calendar_by_department/${departmentId}/`
+        );
         setData(response.data);
         if (response.data.length > 0) {
           setSelectedCard(response.data[0]);
@@ -31,15 +31,15 @@ const ProposedCalendarRegDet = () => {
     };
 
     fetchData();
-
   }, []);
 
-
-
   const filteredData = useMemo(() => {
-    if (activeFilter === 'all') return data;
-    return data.filter(item => 
-      item.proposed_calendar.some(event => event.activity_type.toLowerCase() === activeFilter.toLowerCase())
+    if (activeFilter === "all") return data;
+    return data.filter((item) =>
+      item.proposed_calendar.some(
+        (event) =>
+          event.activity_type.toLowerCase() === activeFilter.toLowerCase()
+      )
     );
   }, [data, activeFilter]);
 
@@ -54,7 +54,8 @@ const ProposedCalendarRegDet = () => {
 
   if (loading) return <div className={styles.loading}>Loading...</div>;
   if (error) return <div className={styles.error}>{error}</div>;
-  if (!data || data.length === 0) return <div className={styles.noData}>No data available</div>;
+  if (!data || data.length === 0)
+    return <div className={styles.noData}>No data available</div>;
 
   const handleCardClick = (item) => {
     setSelectedCard(item);
@@ -62,42 +63,50 @@ const ProposedCalendarRegDet = () => {
   if (loading) return <LoadingComponent />;
   return (
     <div className={styles.mainContainer}>
-     
-     <h2 className={styles.title}>Proposed Calendar</h2>
-      <div  className={styles.filterSection}>
+      <h2 className={styles.title}>Proposed Calendar</h2>
+      <div className={styles.filterSection}>
         <div className={styles.filterTabs}>
-          <button 
-            className={`${styles.filterButton} ${activeFilter === 'all' ? styles.active : ''}`}
-            onClick={() => setActiveFilter('all')}
+          <button
+            className={`${styles.filterButton} ${
+              activeFilter === "all" ? styles.active : ""
+            }`}
+            onClick={() => setActiveFilter("all")}
           >
             All
           </button>
-          <button 
-            className={`${styles.filterButton} ${activeFilter === 'flagship' ? styles.active : ''}`}
-            onClick={() => setActiveFilter('flagship')}
+          <button
+            className={`${styles.filterButton} ${
+              activeFilter === "flagship" ? styles.active : ""
+            }`}
+            onClick={() => setActiveFilter("flagship")}
           >
             Flagship
           </button>
-          <button 
-            className={`${styles.filterButton} ${activeFilter === 'monthly' ? styles.active : ''}`}
-            onClick={() => setActiveFilter('monthly')}
+          <button
+            className={`${styles.filterButton} ${
+              activeFilter === "monthly" ? styles.active : ""
+            }`}
+            onClick={() => setActiveFilter("monthly")}
           >
             Monthly
           </button>
-          <button 
-            className={`${styles.filterButton} ${activeFilter === 'regularly' ? styles.active : ''}`}
-            onClick={() => setActiveFilter('regularly')}
+          <button
+            className={`${styles.filterButton} ${
+              activeFilter === "regular" ? styles.active : ""
+            }`}
+            onClick={() => setActiveFilter("regular")}
           >
-            Regularly
+            Regular
           </button>
-          <button 
-            className={`${styles.filterButton} ${activeFilter === 'all' ? styles.active : ''}`}
-            onClick={() => setActiveFilter('regularly')}
+          <button
+            className={`${styles.filterButton} ${
+              activeFilter === "all" ? styles.active : ""
+            }`}
+            onClick={() => setActiveFilter("regular")}
           >
-             Total: {filteredData.length}
+            Total: {filteredData.length}
           </button>
         </div>
-       
       </div>
       {/* <div style={{marginBottom:"0px"}} className={styles.detailsTitle}>Proposed Calendar</div> */}
 
@@ -105,13 +114,22 @@ const ProposedCalendarRegDet = () => {
         <div className={styles.cardsList}>
           {filteredData.length > 0 ? (
             filteredData.map((item) => (
-              <div 
+              <div
                 key={item.registeration_details.reg_id}
-                className={`${styles.card} ${selectedCard?.registeration_details.reg_id === item.registeration_details.reg_id ? styles.selectedCard : ''}`}
+                className={`${styles.card} ${
+                  selectedCard?.registeration_details.reg_id ===
+                  item.registeration_details.reg_id
+                    ? styles.selectedCard
+                    : ""
+                }`}
                 onClick={() => handleCardClick(item)}
               >
-                <h3 className={styles.cardTitle}>{item.registeration_details.registeration_name}</h3>
-                <p className={styles.cardEntity}>{item.registeration_details.entity_name}</p>
+                <h3 className={styles.cardTitle}>
+                  {item.registeration_details.registeration_name}
+                </h3>
+                <p className={styles.cardEntity}>
+                  {item.registeration_details.entity_name}
+                </p>
               </div>
             ))
           ) : (
@@ -124,9 +142,6 @@ const ProposedCalendarRegDet = () => {
         {selectedCard && filteredData.length > 0 && (
           <div className={styles.detailsSection}>
             <div className={styles.detailsCard}>
-             
-             
-
               <h3 className={styles.detailsTitle}>Proposed Calendar</h3>
               <div className={styles.tableResponsive}>
                 <table className={styles.calendarTable}>
@@ -147,7 +162,11 @@ const ProposedCalendarRegDet = () => {
                         <td>{`${event.start_date} - ${event.end_date}`}</td>
                         <td>₹{event.proposed_budget}</td>
                         <td>
-                          <span className={`${styles.status} ${styles[event.status.toLowerCase()]}`}>
+                          <span
+                            className={`${styles.status} ${
+                              styles[event.status.toLowerCase()]
+                            }`}
+                          >
                             {event.status}
                           </span>
                         </td>

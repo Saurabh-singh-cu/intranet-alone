@@ -262,7 +262,7 @@ const EventDetailDrawer = ({ isOpen, onClose, event }) => {
   );
 };
 
-const ProposedCalender = () => {
+const ProposedCalender = ({ show }) => {
   const [proposedCalender, setProposedCalendar] = useState([]);
   const [loading, setLoading] = useState(false);
   const [deleting, setDeleting] = useState(null);
@@ -787,108 +787,110 @@ const ProposedCalender = () => {
             )}
           </div>
 
-          {/* Chart Section */}
-          <div className={styles.columnCard}>
-            <div className={styles.chartHeader}>
-              <h3>Department-wise Analytics Dashboard</h3>
-            </div>
-
-            {/* Chart Controls */}
-            <div className={styles.chartControls}>
-              <div className={styles.controlGroup}>
-                <label htmlFor="chartType">Chart Type:</label>
-                <select
-                  id="chartType"
-                  value={chartType}
-                  onChange={(e) => setChartType(e.target.value)}
-                  className={styles.controlSelect}
-                >
-                  <option value="bar">Bar Chart</option>
-                  <option value="pie">Pie Chart</option>
-                </select>
+          {show === "first" && (
+            <div className={styles.columnCard}>
+              <div className={styles.chartHeader}>
+                <h3>Department-wise Analytics Dashboard</h3>
               </div>
 
-              <div className={styles.controlGroup}>
-                <label htmlFor="chartView">View:</label>
-                <select
-                  id="chartView"
-                  value={chartView}
-                  onChange={(e) => setChartView(e.target.value)}
-                  className={styles.controlSelect}
-                >
-                  <option value="count">Event Count</option>
-                  <option value="budget">Total Budget</option>
-                  <option value="average_budget">Average Budget</option>
-                </select>
-              </div>
+              <div className={styles.chartControls}>
+                <div className={styles.controlGroup}>
+                  <label htmlFor="chartType">Chart Type:</label>
+                  <select
+                    id="chartType"
+                    value={chartType}
+                    onChange={(e) => setChartType(e.target.value)}
+                    className={styles.controlSelect}
+                  >
+                    <option value="bar">Bar Chart</option>
+                    <option value="pie">Pie Chart</option>
+                  </select>
+                </div>
 
-              <div className={styles.controlGroup}>
-                <label htmlFor="departmentFilter">Department Filter:</label>
-                <select
-                  id="departmentFilter"
-                  value={selectedDepartment}
-                  onChange={(e) => setSelectedDepartment(e.target.value)}
-                  className={styles.controlSelect}
-                >
-                  <option value="all">
-                    All Departments ({proposedCalender.length})
-                  </option>
-                  {Object.entries(departmentStats).map(([dept, count]) => (
-                    <option key={dept} value={dept}>
-                      {dept} ({count})
+                <div className={styles.controlGroup}>
+                  <label htmlFor="chartView">View:</label>
+                  <select
+                    id="chartView"
+                    value={chartView}
+                    onChange={(e) => setChartView(e.target.value)}
+                    className={styles.controlSelect}
+                  >
+                    <option value="count">Event Count</option>
+                    <option value="budget">Total Budget</option>
+                    <option value="average_budget">Average Budget</option>
+                  </select>
+                </div>
+
+                <div className={styles.controlGroup}>
+                  <label htmlFor="departmentFilter">Department Filter:</label>
+                  <select
+                    id="departmentFilter"
+                    value={selectedDepartment}
+                    onChange={(e) => setSelectedDepartment(e.target.value)}
+                    className={styles.controlSelect}
+                  >
+                    <option value="all">
+                      All Departments ({proposedCalender.length})
                     </option>
-                  ))}
-                </select>
+                    {Object.entries(departmentStats).map(([dept, count]) => (
+                      <option key={dept} value={dept}>
+                        {dept} ({count})
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
-            </div>
 
-            {/* Main Chart */}
-            <div className={styles.chartContainer}>
-              {chartType === "bar" ? (
-                <Bar data={chartData} options={chartOptions} />
-              ) : (
-                <Pie data={chartData} options={chartOptions} />
-              )}
-            </div>
+              <div className={styles.chartContainer}>
+                {chartType === "bar" ? (
+                  <Bar data={chartData} options={chartOptions} />
+                ) : (
+                  <Pie data={chartData} options={chartOptions} />
+                )}
+              </div>
 
-            {/* Department Statistics Summary */}
-            <div className={styles.statsSection}>
-              <h4>Department Statistics Summary</h4>
-              <div className={styles.statsGrid}>
-                {Object.entries(departmentStats).map(([dept, count]) => {
-                  const budgetInfo = departmentBudgetStats[dept];
-                  return (
-                    <div key={dept} className={styles.statCard}>
-                      <div className={styles.statDepartment}>{dept}</div>
-                      <div className={styles.statDetails}>
-                        <div className={styles.statItem}>
-                          <span className={styles.statLabel}>Events:</span>
-                          <span className={styles.statValue}>{count}</span>
-                        </div>
-                        <div className={styles.statItem}>
-                          <span className={styles.statLabel}>
-                            Total Budget:
-                          </span>
-                          <span className={styles.statValue}>
-                            ₹{budgetInfo?.total?.toLocaleString("en-IN") || "0"}
-                          </span>
-                        </div>
-                        <div className={styles.statItem}>
-                          <span className={styles.statLabel}>Avg Budget:</span>
-                          <span className={styles.statValue}>
-                            ₹
-                            {budgetInfo?.average?.toLocaleString("en-IN", {
-                              maximumFractionDigits: 0,
-                            }) || "0"}
-                          </span>
+              <div className={styles.statsSection}>
+                <h4>Department Statistics Summary</h4>
+                <div className={styles.statsGrid}>
+                  {Object.entries(departmentStats).map(([dept, count]) => {
+                    const budgetInfo = departmentBudgetStats[dept];
+                    return (
+                      <div key={dept} className={styles.statCard}>
+                        <div className={styles.statDepartment}>{dept}</div>
+                        <div className={styles.statDetails}>
+                          <div className={styles.statItem}>
+                            <span className={styles.statLabel}>Events:</span>
+                            <span className={styles.statValue}>{count}</span>
+                          </div>
+                          <div className={styles.statItem}>
+                            <span className={styles.statLabel}>
+                              Total Budget:
+                            </span>
+                            <span className={styles.statValue}>
+                              ₹
+                              {budgetInfo?.total?.toLocaleString("en-IN") ||
+                                "0"}
+                            </span>
+                          </div>
+                          <div className={styles.statItem}>
+                            <span className={styles.statLabel}>
+                              Avg Budget:
+                            </span>
+                            <span className={styles.statValue}>
+                              ₹
+                              {budgetInfo?.average?.toLocaleString("en-IN", {
+                                maximumFractionDigits: 0,
+                              }) || "0"}
+                            </span>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
       )}
 

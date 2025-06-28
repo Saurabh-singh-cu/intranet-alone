@@ -74,6 +74,7 @@ import ProposedCalender from "./Admin/Dashboard/ProposedCalender";
 import WhatsappGroup from "./student/WhatsappGroup";
 import PostEvents from "./faculty/PostEvents";
 import PostEventsList from "./Admin/Dashboard/PostEventsList";
+import EventAttendence from "./Admin/Dashboard/EventAttendence";
 
 function AppContent() {
   const location = useLocation();
@@ -365,6 +366,14 @@ function AppContent() {
               }
             />
             <Route
+              path="/event-attendance-list"
+              element={
+                <ProtectedRoute allowedRoles={["Admin"]} user={user}>
+                  <EventAttendence onShowLogin={handleShowLogin} />
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/event-published"
               element={
                 <ProtectedRoute allowedRoles={["Admin"]} user={user}>
@@ -399,6 +408,19 @@ function AppContent() {
                 </ProtectedRoute>
               }
             />
+
+            <Route
+              path="/mark-attendance"
+              element={
+                <ProtectedRoute
+                  allowedRoles={["Student Secretary"]}
+                  user={user}
+                >
+                  <MarkAttendance onShowLogin={handleShowLogin} />
+                </ProtectedRoute>
+              }
+            />
+
             <Route
               path="/join-whatsapp-group"
               element={
@@ -491,10 +513,10 @@ function AppContent() {
               path="/publishEvent"
               element={<PublishYourEvent onShowLogin={handleShowLogin} />}
             />
-            {/* <Route
+            <Route
               path="/join-now"
               element={<JoinNow onShowLogin={handleShowLogin} />}
-            /> */}
+            />
             <Route
               path="/media-request"
               element={<MediaRequest onShowLogin={handleShowLogin} />}
@@ -591,7 +613,7 @@ function AppContent() {
             />
             <Route path="/clubs" element={<ClubList />} />
             {/* <Route path="/dummy-react-window" element={<TableVirtual />}  */}
-            <Route path="/mark-event-attendance" element={<MarkAttendance />} />
+            {/* <Route path="/mark-event-attendance" element={<MarkAttendance />} /> */}
             <Route path="/department-society" element={<DeptList />} />
             <Route
               path="/professional-society"

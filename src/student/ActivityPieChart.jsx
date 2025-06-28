@@ -24,17 +24,17 @@ const ActivityPieChart = () => {
         const formattedData = [
           {
             name: "Flagship",
-            value: responseData.Flagship || 1,
+            value: responseData.Flagship || 0,
             color: "#f4984e",
           },
           {
             name: "Monthly",
-            value: responseData.Monthly || 1,
+            value: responseData.Monthly || 0,
             color: "#4a6da7",
           },
           {
             name: "Regular",
-            value: responseData.Regular || 1,
+            value: responseData.Regular || 0,
             color: "#6a9de3",
           },
         ];

@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useRef } from "react";
 import Swal from "sweetalert2";
 import QrScanner from "qr-scanner";
@@ -24,8 +23,6 @@ const MarkAttendance = () => {
 
   const videoRef = useRef(null);
   const scannerRef = useRef(null);
-
-
 
   useEffect(() => {
     checkForCamera();
@@ -93,12 +90,9 @@ const MarkAttendance = () => {
     setLoading(true);
     try {
       const userData = JSON.parse(localStorage.getItem("user"));
-      const response = await apiClient.post(
-        "events/ready-for-attendance/",
-        {
-          reg_id: userData?.secretary_details?.reg_id,
-        }
-      );
+      const response = await apiClient.post("events/ready-for-attendance/", {
+        reg_id: userData?.secretary_details?.[0]?.reg_id,
+      });
       setAttendanceData(response.data);
       if (response.data.length > 0) {
         setActiveAccordion(response.data[0].er_id);
@@ -168,14 +162,11 @@ const MarkAttendance = () => {
   const handleAttendanceMarking = async (eventId, qrCode) => {
     try {
       const userData = JSON.parse(localStorage.getItem("user"));
-      const response = await apiClient.post(
-        "mark_attendance/",
-        {
-          qr_code: qrCode,
-          er_id: eventId,
-          reg_id: userData?.secretary_details?.reg_id,
-        }
-      );
+      const response = await apiClient.post("mark_attendance/", {
+        qr_code: qrCode,
+        er_id: eventId,
+        reg_id: userData?.secretary_details?.reg_id,
+      });
       console.log(response, "WWWWW");
       // Show success message for 3 seconds
       setCustomMessage(`${response?.data?.detail}! QR Code: ${qrCode}`);
@@ -232,7 +223,9 @@ const MarkAttendance = () => {
       <div className="events-container-1">
         <h2 className="events-title">Ongoing Events</h2>
         {loading === true ? (
-          <><div style={{}} className="loader"></div></>
+          <>
+            <div style={{}} className="loader"></div>
+          </>
         ) : (
           <>
             {" "}

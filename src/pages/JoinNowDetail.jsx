@@ -170,7 +170,7 @@ const JoinNowDetail = () => {
   // helper function
   const getEffectiveRegId = (reg_id1) => {
     const userData = JSON.parse(localStorage?.getItem("user"));
-    console.log(userData, "YUUUUUSSSSS")
+    console.log(userData, "YUUUUUSSSSS");
     if (userData) {
       return (
         userData?.faculty_advisory_details?.[0]?.reg_id ||
@@ -269,9 +269,7 @@ const JoinNowDetail = () => {
       >
         <div className="hero-content">
           <h1 className="hero-title">{selectedSociety.registration_name}</h1>
-          <div className="hero-tagline">
-          
-          </div>
+          <div className="hero-tagline"></div>
           <p className="hero-subtitle">Owner : {selectedSociety.dept_name}</p>
         </div>
         <div className="hero-shapes">
@@ -498,7 +496,8 @@ const JoinNowDetail = () => {
         </section>
 
         <section className="events-section">
-          <div className="section-header">
+          {/* previous events  */}
+          {/* <div className="section-header">
             <h2>Previous Events</h2>
             <div className="section-underline"></div>
           </div>
@@ -552,7 +551,7 @@ const JoinNowDetail = () => {
                 &gt;
               </button>
             )}
-          </div>
+          </div> */}
         </section>
 
         <section className="committee-section">
@@ -586,12 +585,10 @@ const JoinNowDetail = () => {
                   <div className="member-divider"></div>
                   <p className="member-email">{member.email}</p>
                   <div className="member-social">
-                   
                     <a href={`mailto:${member.email}`} className="social-link">
                       <CgMail />
                     </a>
                   </div>
-                 
                 </div>
               </div>
             ))}

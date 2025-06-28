@@ -748,6 +748,9 @@ function RegisteredEntities() {
           <button className={styles.downloadButton} onClick={downloadCSV}>
             Download CSV
           </button>
+          <button className={styles.downloadButton} onClick={bulkUploadUser}>
+            Bulk Upload User
+          </button>
         </div>
       </div>
 
