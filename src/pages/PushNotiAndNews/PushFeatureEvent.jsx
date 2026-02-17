@@ -535,7 +535,7 @@ const PushFeatureEvent = () => {
         }
       );
 
-      console.log("Feature Event created:", response.data);
+  
       setToast({
         show: true,
         type: "success",
@@ -657,7 +657,7 @@ const PushFeatureEvent = () => {
   const getFeatureEvents = async () => {
     try {
       const response = await apiClient.get("feature-event/all/");
-      console.log("Fetched feature events:", response.data);
+     
       setFeatureEvents(response.data);
     } catch (error) {
       console.error("Error fetching feature events:", error);

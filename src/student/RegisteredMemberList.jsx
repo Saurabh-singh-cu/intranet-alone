@@ -42,14 +42,14 @@ const RegisteredMemberApproval = () => {
       setMembers(() => []);
 
       for (const regId of regIds) {
-        console.log(`Fetching members for reg_id: ${regId}`);
+        
 
         try {
           const response = await apiClient.post(`memberships/`, {
             reg_id: regId,
           });
 
-          console.log("Response MMMMMMM :", response);
+          
 
           if (response?.data) {
             const dataArray = Array.isArray(response.data)

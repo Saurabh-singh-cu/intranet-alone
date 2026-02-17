@@ -24,6 +24,7 @@ import {
 } from "react-icons/fa";
 
 import {
+  MdCoPresent,
   MdEmail,
   MdEmojiEvents,
   MdEventNote,

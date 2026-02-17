@@ -203,7 +203,7 @@ const ProfilePictureCards = () => {
         }
       }
 
-      console.log(allMedia, "Media data updated")
+     
     } catch (error) {
       console.log(error, "ENTITY MEDIA ERROR")
     }

@@ -18,7 +18,7 @@ const ActivityPieChartFac = () => {
       const response = await apiClient.get(`/event_analytics?reg_id=${regId}`);
 
       const responseData = response?.data;
-      console.log(responseData, "Pie Chart API Response");
+     
 
       if (responseData) {
         const formattedData = [

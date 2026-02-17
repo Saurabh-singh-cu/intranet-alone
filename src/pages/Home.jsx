@@ -97,7 +97,7 @@ const Home = () => {
   useEffect(() => {
     const getuser = JSON.parse(localStorage.getItem("user"));
     setUserName(getuser);
-    console.log(getuser, "USER NAME");
+ 
     dashboardCardCount();
 
     // Check if the user is a Student Secretary
@@ -300,7 +300,7 @@ const Home = () => {
   useEffect(() => {
     if (regId) {
       approvedMedia(regId);
-      console.log(regId, "RRRRRRRRRRRRRRRRRRRRRRRRR");
+    
     }
   }, [regId]);
 
@@ -308,7 +308,7 @@ const Home = () => {
     try {
       const fetch = await apiClient.get(`entity_media_approved/${regId}/`);
       setMediaData(fetch?.data[0]);
-      console.log(fetch?.data[0], "FETCH MEDIA");
+    
     } catch (error) {
       console.log(error);
     }

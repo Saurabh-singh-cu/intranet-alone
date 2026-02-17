@@ -19,7 +19,7 @@ const ProposedCalendarTable = () => {
     const userData = JSON.parse(localStorage.getItem("user"))
     const id =
       userData?.secretary_details?.reg_id || userData?.faculty_advisory_details?.[0]?.reg_id || userData?.reg_id || null
-    console.log(id, "TTTTT")
+
     setRegId(id)
   }, [])
 
@@ -52,14 +52,14 @@ const ProposedCalendarTable = () => {
 
   useEffect(() => {
     if (!regId) {
-      console.log("Skipping API call because regId is null")
+     
       return
     }
 
     const fetchData = async () => {
       setLoading(true)
       try {
-        console.log("Making API call with regId:", regId)
+      
         const response = await apiClient.get(`proposed_calendar/${regId}/`)
         setData(Array.isArray(response.data) ? response.data : [])
       } catch (error) {

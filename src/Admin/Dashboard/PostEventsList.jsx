@@ -40,7 +40,7 @@ const PostEventsList = () => {
         const user = JSON.parse(userData);
         if (user.role_name === "Admin") {
           const response = await apiClient.get(`post-events`);
-          console.log("Post events response:", response);
+         
           if (response.status === 200) {
             setPostEvents(response.data);
           }

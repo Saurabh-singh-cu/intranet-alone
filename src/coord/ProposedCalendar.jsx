@@ -76,7 +76,7 @@ const ProposedCalendar = () => {
     try {
       const response = await apiClient.get("all-nsqf/")
       setNsqfData(response.data || [])
-      console.log("NSQF data:", response.data)
+     
     } catch (error) {
       console.log("Error fetching NSQF data:", error)
     }
@@ -86,7 +86,7 @@ const ProposedCalendar = () => {
     try {
       const response = await apiClient.get("all-acted/")
       setActedData(response.data || [])
-      console.log("ACTED data:", response.data)
+     
     } catch (error) {
       console.log("Error fetching ACTED data:", error)
     }
@@ -98,11 +98,9 @@ const ProposedCalendar = () => {
       const response = await apiClient.get(`/get-entity-sdg/?reg_id=${regId}`)
       setSdgData(response.data?.sdgs || [])
 
-      // Extract just the SDG IDs from the response and store them
-      // const sdgIds = (response.data?.sdgs || []).map((sdg) => sdg.sdg_id.toString())
-      // setUserSdgIds(sdgIds)
 
-      console.log("SDG data:", response.data)
+
+    
     } catch (error) {
       console.error("Error fetching SDG data:", error)
       Swal.fire("Error", "Failed to load SDG data.", "error")

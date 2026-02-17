@@ -28,7 +28,7 @@ const AddBudget = () => {
       const response = await apiClient.get(
         `get-budget-by-department/${departmentId}/`
       );
-      console.log(response?.data, "TABLE");
+    
 
       // Ensure budgetList is always an array
       const data = response.data;

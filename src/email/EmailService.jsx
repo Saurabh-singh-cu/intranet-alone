@@ -220,7 +220,7 @@ const EmailService = () => {
     try {
       // Simulate API call
       await new Promise(resolve => setTimeout(resolve, 2000))
-      console.log("Email sent:", formData)
+    
       
       // Reset form
       setFormData({ emails: [], subject: "", message: "" })

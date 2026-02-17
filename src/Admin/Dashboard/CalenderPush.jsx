@@ -11,9 +11,8 @@ const CalenderPush = () => {
   });
 
   const handlePush = () => {
-    console.log("Payload to backend:", JSON.stringify(calendarData, null, 2));
-    // This is where the API call would be made
-    // fetch('/api/calendar', { method: 'POST', headers: ..., body: JSON.stringify(calendarData) })
+   
+    
   };
 
   const handleChange = (e) => {

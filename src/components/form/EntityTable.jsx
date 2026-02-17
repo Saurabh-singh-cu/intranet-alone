@@ -217,9 +217,7 @@ function EntityTable() {
           objective: formatObjectiveForDisplay(fullEntityData.objective),
         };
 
-        console.log("Full entity data:", fullEntityData); // Debug log
-        console.log("Setting form values:", editableData); // Debug log
-
+      
         form.setFieldsValue(editableData);
         setDrawerVisible(true);
       }
@@ -307,20 +305,19 @@ function EntityTable() {
         is_cordinator: formatis_cordinatorForSubmission(values.is_cordinator), // Use is_cordinator for backend
         mission: values.mission || "",
         vision: values.vision || "",
-        objective: formatObjectiveForSubmission(values.objective), // Send as string, not array
+        objective: formatObjectiveForSubmission(values.objective), 
         dept_id: values.dept_id,
         sdg_id: values.sdg_id,
       };
 
-      console.log("Submitting payload:", payload); // Debug log
-
+    
       const response = await apiClient.put(
         `update-entity-request-all/${editingEntity.entcr_id}/`,
         payload
       );
 
       if (response.status === 200) {
-        // Show success popup
+      
         await Swal.fire({
           icon: "success",
           title: "Success!",
@@ -428,7 +425,7 @@ function EntityTable() {
         };
         const response = await apiClient.post(`register_request/`, payload);
 
-        console.log(response, "RESSSSSSS");
+       
 
         if (response.status === 200) {
           Swal.fire({

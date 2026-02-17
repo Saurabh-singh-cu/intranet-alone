@@ -77,9 +77,8 @@ const EventDetailDrawer = ({ isOpen, onClose, event }) => {
                 <label className={styles.detailLabel}>Activity Type</label>
                 <div className={styles.detailValue}>
                   <span
-                    className={`${styles.activityBadge} ${
-                      styles[`activity${event.activity_type?.toLowerCase()}`]
-                    }`}
+                    className={`${styles.activityBadge} ${styles[`activity${event.activity_type?.toLowerCase()}`]
+                      }`}
                   >
                     {event.activity_type || "N/A"}
                   </span>
@@ -89,11 +88,10 @@ const EventDetailDrawer = ({ isOpen, onClose, event }) => {
                 <label className={styles.detailLabel}>Status</label>
                 <div className={styles.detailValue}>
                   <span
-                    className={`${styles.statusBadge} ${
-                      styles[
-                        `status${(event.status || "pending").toLowerCase()}`
+                    className={`${styles.statusBadge} ${styles[
+                      `status${(event.status || "pending").toLowerCase()}`
                       ]
-                    }`}
+                      }`}
                   >
                     {event.status || "Pending"}
                   </span>
@@ -137,7 +135,7 @@ const EventDetailDrawer = ({ isOpen, onClose, event }) => {
                 <div className={styles.detailValue}>
                   {Math.ceil(
                     (new Date(event.end_date) - new Date(event.start_date)) /
-                      (1000 * 60 * 60 * 24)
+                    (1000 * 60 * 60 * 24)
                   ) + 1}{" "}
                   days
                 </div>
@@ -277,7 +275,7 @@ const ProposedCalender = ({ show }) => {
     try {
       setLoading(true);
       const response = await apiClient.get("/all-proposed-calendar/");
-      console.log(response, "ADMIN CALENDAR RESPONSE");
+
       setProposedCalendar(response?.data || []);
     } catch (error) {
       console.log("Error fetching calendar:", error);
@@ -441,8 +439,8 @@ const ProposedCalender = ({ show }) => {
             chartView === "budget"
               ? "Total Budget (₹)"
               : chartView === "average_budget"
-              ? "Average Budget (₹)"
-              : "Number of Events",
+                ? "Average Budget (₹)"
+                : "Number of Events",
           data: data,
           backgroundColor: colors.slice(0, departments.length),
           borderColor: colors
@@ -475,13 +473,12 @@ const ProposedCalender = ({ show }) => {
       },
       title: {
         display: true,
-        text: `Department-wise ${
-          chartView === "budget"
+        text: `Department-wise ${chartView === "budget"
             ? "Total Budget Analysis"
             : chartView === "average_budget"
-            ? "Average Budget Analysis"
-            : "Event Count Analysis"
-        }`,
+              ? "Average Budget Analysis"
+              : "Event Count Analysis"
+          }`,
         font: {
           size: 16,
           weight: "bold",
@@ -514,44 +511,69 @@ const ProposedCalender = ({ show }) => {
     scales:
       chartType === "bar"
         ? {
-            y: {
-              beginAtZero: true,
-              grid: {
-                color: "rgba(0, 0, 0, 0.1)",
+          y: {
+            beginAtZero: true,
+            grid: {
+              color: "rgba(0, 0, 0, 0.1)",
+            },
+            ticks: {
+              font: {
+                size: 11,
               },
-              ticks: {
-                font: {
-                  size: 11,
-                },
-                callback: function (value) {
-                  if (
-                    chartView === "budget" ||
-                    chartView === "average_budget"
-                  ) {
-                    return "₹" + value.toLocaleString("en-IN");
-                  }
-                  return value;
-                },
+              callback: function (value) {
+                if (
+                  chartView === "budget" ||
+                  chartView === "average_budget"
+                ) {
+                  return "₹" + value.toLocaleString("en-IN");
+                }
+                return value;
               },
             },
-            x: {
-              grid: {
-                display: false,
-              },
-              ticks: {
-                font: {
-                  size: 11,
-                },
-                maxRotation: 45,
-                minRotation: 0,
-              },
+          },
+          x: {
+            grid: {
+              display: false,
             },
-          }
+            ticks: {
+              font: {
+                size: 11,
+              },
+              maxRotation: 45,
+              minRotation: 0,
+            },
+          },
+        }
         : {},
   };
 
   // Excel export function
   const exportToExcel = () => {
+    // const exportData = proposedCalender.map((event, index) => ({
+    //   "S.No": index + 1,
+    //   "Event Name": event.event_name || "Untitled Event",
+    //   Description: event.description || "",
+    //   "Activity Type": event.activity_type || "N/A",
+    //   Budget: event.proposed_budget || 0,
+    //   Status: event.status || "Pending",
+    //   "Entity Name": event.entity_name || "N/A",
+    //   "Registration Name": event.registeration_name || "",
+    //   Department: event.department_name || "N/A",
+    //   Cluster: event.cluster_name || "",
+    //   "Secretary Name": event.Secretary_Name || "N/A",
+    //   "Secretary Email": event.Secretary_Email || "",
+    //   "Secretary Mobile": event.Secretary_Mobile || "",
+    //   "Faculty Advisory Name": event.Faculty_Advisory_Name || "N/A",
+    //   "Faculty Advisory Email": event.Faculty_Advisory_Email || "",
+    //   "Faculty Advisory Mobile": event.Faculty_Advisory_Mobile || "",
+    //   "Faculty Advisory Empcode": event.Faculty_Advisory_Empcode || "",
+    //   "SDG Name": event.sdg_name || "N/A",
+    //   "Acted Name": event.acted_name || "",
+    //   "Acted Fullform": event.acted_fullform || "",
+    //   "NSQF Name": event.nsqf_name || "",
+    // }));
+
+
     const exportData = proposedCalender.map((event, index) => ({
       "S.No": index + 1,
       "Event Name": event.event_name || "Untitled Event",
@@ -574,6 +596,11 @@ const ProposedCalender = ({ show }) => {
       "Acted Name": event.acted_name || "",
       "Acted Fullform": event.acted_fullform || "",
       "NSQF Name": event.nsqf_name || "",
+      "Start Date": event.start_date || "N/A",
+      "End Date": event.end_date || "N/A",
+      "Institute Name": event.institute_name || "",
+      "Participant Count": event.part_count || 0,
+      Remarks: event.remarks || "",
     }));
 
     const worksheet = XLSX.utils.json_to_sheet(exportData);
@@ -661,11 +688,10 @@ const ProposedCalender = ({ show }) => {
                           </td>
                           <td className={styles.activityTypeCell}>
                             <span
-                              className={`${styles.activityBadge} ${
-                                styles[
-                                  `activity${event.activity_type?.toLowerCase()}`
+                              className={`${styles.activityBadge} ${styles[
+                                `activity${event.activity_type?.toLowerCase()}`
                                 ]
-                              }`}
+                                }`}
                             >
                               {event.activity_type || "N/A"}
                             </span>
@@ -675,13 +701,12 @@ const ProposedCalender = ({ show }) => {
                           </td>
                           <td className={styles.statusCell}>
                             <span
-                              className={`${styles.statusBadge} ${
-                                styles[
-                                  `status${(
-                                    event.status || "pending"
-                                  ).toLowerCase()}`
+                              className={`${styles.statusBadge} ${styles[
+                                `status${(
+                                  event.status || "pending"
+                                ).toLowerCase()}`
                                 ]
-                              }`}
+                                }`}
                             >
                               {event.status || "Pending"}
                             </span>

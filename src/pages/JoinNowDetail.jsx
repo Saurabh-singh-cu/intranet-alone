@@ -50,13 +50,11 @@ const JoinNowDetail = () => {
       console.error("No reg_id available");
       return;
     }
-
     try {
       const response = await apiClient.get(
         `entity_media_approved/${selectedSociety.reg_id}/`
       );
       setMediaData(response.data[0]);
-      console.log(response.data[0], "FETCH MEDIA");
     } catch (error) {
       console.error("Error fetching approved media:", error);
     }
@@ -68,7 +66,7 @@ const JoinNowDetail = () => {
         `entity-registration-summary/?entity_id=${entity_id?.entity_id}`
       );
       setSocieties(response.data);
-      console.log(response.data, "Fetched Societies");
+    
     } catch (error) {
       console.error("Error fetching societies:", error);
     }
@@ -77,7 +75,7 @@ const JoinNowDetail = () => {
   useEffect(() => {
     if (selectedSociety && selectedSociety.reg_id) {
       approvedMedia();
-      console.log(selectedSociety.reg_id, "Society Reg ID");
+     
     }
     fetchSocieties();
   }, [selectedSociety, selectedSociety.reg_id]);
@@ -170,7 +168,7 @@ const JoinNowDetail = () => {
   // helper function
   const getEffectiveRegId = (reg_id1) => {
     const userData = JSON.parse(localStorage?.getItem("user"));
-    console.log(userData, "YUUUUUSSSSS");
+  
     if (userData) {
       return (
         userData?.faculty_advisory_details?.[0]?.reg_id ||
@@ -180,12 +178,28 @@ const JoinNowDetail = () => {
     return reg_id1;
   };
 
+
+
+
+
   const getEvents = async () => {
     try {
       const reg_id = getEffectiveRegId(reg_id1);
       const response = await apiClient.get(`published-events/${reg_id}/`);
       setCurrentEvent(response?.data);
-      console.log(response, "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR");
+      console.log(response?.data, "current event data ADMIN");
+    
+    } catch (error) {
+      console.log(error, "EEEEEEEEEEEEEEEEEEEEERRRRRRRRRRRRR");
+    }
+  };
+
+    const getJoineeDetails = async () => {
+    try {
+      const reg_id = getEffectiveRegId(reg_id1);
+      const response = await apiClient.get(`published-events/${er_id}/`);
+      setCurrentEvent(response?.data);
+    
     } catch (error) {
       console.log(error, "EEEEEEEEEEEEEEEEEEEEERRRRRRRRRRRRR");
     }
@@ -234,6 +248,19 @@ const JoinNowDetail = () => {
   const handleRegisterClick = (event) => {
     setSelectedEvent(event);
     setIsModalOpen(true);
+  };
+
+  // Optimistically update spots left after registration
+  const handleRegistrationSuccess = (eventId) => {
+    setCurrentEvent((prevEvents) =>
+      prevEvents.map((ev) => {
+        if (ev.er_id === eventId && ev.limit !== "No Limit" && ev.limit !== 0 && ev.limit !== "0") {
+          // Decrease limit if it's a number and not "No Limit"
+          return { ...ev, limit: String(Number(ev.limit) - 1) };
+        }
+        return ev;
+      })
+    );
   };
 
   // Add event navigation handlers
@@ -614,6 +641,9 @@ const JoinNowDetail = () => {
           eventName={selectedEvent?.event_name}
           posterUrl={selectedEvent?.poster_url}
           erId={selectedEvent?.er_id}
+          onRegisterSuccess={() => {
+            if (selectedEvent?.er_id) handleRegistrationSuccess(selectedEvent.er_id);
+          }}
         />
       </div>
 
@@ -626,6 +656,6 @@ const JoinNowDetail = () => {
       </footer>
     </div>
   );
-};
+}
 
 export default JoinNowDetail;

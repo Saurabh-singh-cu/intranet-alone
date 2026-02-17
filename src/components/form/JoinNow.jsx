@@ -99,11 +99,11 @@ const JoinNow = () => {
     try {
       const response = await apiClient.post("final_submit/", {
         membership_id: membershipId,
-        transaction_id: "No payment required", // No payment required
+        transaction_id: "No payment required", 
       })
 
       showAlert("success", "Membership registration successful, Membership activation upon approval")
-      console.log(response, "Final submission response")
+    
       setShowSuccessMessage(true)
     } catch (error) {
       console.error("Final submission failed:", error)
@@ -131,7 +131,7 @@ const JoinNow = () => {
         member_uid: uid?.toLowerCase(),
       })
       setIsOtpSent(true)
-      console.log("Email sent ", response?.data)
+     
       showAlert("success", "OTP sent to your email")
       setOtpTimer(120)
       setMembershipId(response?.data?.member_id)
@@ -161,7 +161,7 @@ const JoinNow = () => {
         membership_id: membershipId,
         otp: otp,
       })
-      console.log("OTP verified successfully", response)
+     
       setIsVerified(true)
       showAlert("success", "OTP verified successfully")
     } catch (error) {
@@ -247,7 +247,7 @@ const JoinNow = () => {
     try {
       const response = await apiClient.get(`entity-registration-name/?entity_id=${entity}`)
       setEntityListData(response.data)
-      console.log(response.data, "Updated entity list")
+     
     } catch (error) {
       console.error("Error fetching entity list:", error)
       showAlert("error", "Failed to load entity categories")

@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import styles from "./AddEvent.module.css";
 import apiClient from "../config/apiClient";
 import Swal from "sweetalert2";
+import * as XLSX from "xlsx";
 import { Button, Drawer, Popover } from "antd";
 import { FaEye } from "react-icons/fa";
 
@@ -88,7 +89,7 @@ const AddEvent = () => {
   const fetchProposedCalender = async (regId) => {
     try {
       const response = await apiClient.get(`proposed-events/${regId}/`);
-      console.log(response, "PROPOSED CAL");
+
       setProposedEvents(response.data || []);
     } catch (error) {
       console.log(error);
@@ -217,7 +218,7 @@ const AddEvent = () => {
 
     try {
       const response = await apiClient.post("event_entry_create/", payload);
-      console.log("Event created:", response);
+
 
       Swal.fire({
         title: "Success!",
@@ -308,7 +309,7 @@ const AddEvent = () => {
   const endIndex = startIndex + itemsPerPage;
   const paginatedEvents = sortedEvents.slice(startIndex, endIndex);
 
-  console.log(eventList, "LOST");
+
 
   const handleStatusChange = async (er_id, newStatus) => {
     try {
@@ -387,10 +388,78 @@ const AddEvent = () => {
     setOpenDrawer(true);
   };
 
+
+
+  const exportToExcel = () => {
+    const exportData = eventList.map((event, index) => ({
+      "S.No": index + 1,
+      "Event Name": event.event_name || "Untitled Event",
+      "Status": event.status || "N/A",
+      "File Status": event.file_status || "N/A",
+
+      // Actual Dates
+      "Start Date": event.start_date || "N/A",
+      "Start Time": event.start_time || "N/A",
+      "End Date": event.end_date || "N/A",
+      "End Time": event.end_time || "N/A",
+
+      // Proposed Dates
+      "Proposed Start Date": event.start_date_proposed || "N/A",
+      "Proposed Start Time": event.start_time_proposed || "N/A",
+      "Proposed End Date": event.end_date_proposed || "N/A",
+      "Proposed End Time": event.end_time_proposed || "N/A",
+
+      "Description": event.description || "N/A",
+      "Organizer/Guest Name": event.organiser_guest_name || "N/A",
+      "Budget": event.budget || 0,
+      "Priority": event.priority || "Normal",
+
+      "Session Code": event.session_code || "N/A",
+      "Entity Name": event.entity_name || "N/A",
+      "Department": event.department_name || "N/A",
+      "Registration Name": event.registeration_name || "N/A",
+
+      // Optional: These keys were in your previous mapping but not in this response
+      "Secretary Name": event.Secretary_Name || "N/A",
+      "Secretary Email": event.Secretary_Email || "N/A",
+      "Secretary Mobile": event.Secretary_Mobile || "N/A",
+      "Faculty Advisory Name": event.Faculty_Advisory_Name || "N/A",
+      "Faculty Advisory Email": event.Faculty_Advisory_Email || "N/A",
+      "Faculty Advisory Mobile": event.Faculty_Advisory_Mobile || "N/A",
+      "Faculty Advisory Empcode": event.Faculty_Advisory_Empcode || "N/A",
+      "SDG Name": event.sdg_name || "N/A",
+      "Acted Name": event.acted_name || "N/A",
+      "Acted Fullform": event.acted_fullform || "N/A",
+      "NSQF Name": event.nsqf_name || "N/A"
+    }));
+
+    const worksheet = XLSX.utils.json_to_sheet(exportData);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Event List");
+
+    // Auto-size columns
+    const colWidths = [];
+    Object.keys(exportData[0] || {}).forEach((key) => {
+      const maxLength = Math.max(
+        key.length,
+        ...exportData.map((row) => String(row[key] || "").length)
+      );
+      colWidths.push({ width: Math.min(maxLength + 2, 50) });
+    });
+    worksheet["!cols"] = colWidths;
+
+    XLSX.writeFile(
+      workbook,
+      `event-list-${new Date().toISOString().split("T")[0]}.xlsx`
+    );
+  };
+
+
   return (
     <div className={styles.container}>
       <form onSubmit={handleSubmit} className={styles.form}>
         <h2>Add New Events</h2>
+
         <div className={styles.formGrid}>
           <div className={styles.formGroup}>
             <label>Entity Type</label>
@@ -683,8 +752,13 @@ const AddEvent = () => {
         </div>
       </form>
 
+ 
+            
+   
+
       <div className={styles.tableContainer}>
         <span className={styles.headingspan}>
+
           <h2 style={{ margin: "20px" }}>Event List</h2>
           <input
             type="text"
@@ -693,7 +767,12 @@ const AddEvent = () => {
             onChange={(e) => setSearchTerm(e.target.value)}
             className={styles.searchInput}
           />
+           <button className={styles.submitButton} onClick={exportToExcel}>Download data</button>
+
         </span>
+        
+
+
         <div className={styles.tableWrapper}>
           <table className={styles.eventTable}>
             <thead>
@@ -726,8 +805,8 @@ const AddEvent = () => {
                         event?.file_status === "In Progress"
                           ? styles.partselect
                           : event?.file_status === "Pending With PVC"
-                          ? styles.partselect1
-                          : styles.partselect2
+                            ? styles.partselect1
+                            : styles.partselect2
                       }
                       value={event.status}
                       onChange={(e) =>

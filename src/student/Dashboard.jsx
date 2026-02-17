@@ -1639,15 +1639,15 @@ const Dashboard = () => {
   useEffect(() => {
     const getuser = JSON.parse(localStorage.getItem("user"));
     setUserName(getuser);
-    console.log(getuser, "USER NAME");
+   
     dashboardCardCount();
 
-    // Check if the user is a Student Secretary
+   
     if (getuser && getuser.role_name === "Student Secretary") {
       setUserDetails(getuser);
-      getPublicNotifications(); // Fetch notifications for Student Secretary
+      getPublicNotifications();
 
-      // If user is a Student Secretary, prepare available entities for selection
+     
       if (getuser.secretary_details && getuser.secretary_details.length > 0) {
         const entities = getuser.secretary_details.map((entity) => ({
           value: entity.reg_id,
@@ -1678,45 +1678,41 @@ const Dashboard = () => {
   }, []);
 
   useEffect(() => {
-    const storedData = localStorage.getItem("user"); // Replace with actual key
+    const storedData = localStorage.getItem("user"); 
     if (storedData) {
       const parsedData = JSON.parse(storedData);
-      console.log("Parsed LocalStorage Data:", parsedData);
-
-      // Extract reg_id array from secretary_details
+    
       const regIds =
         parsedData?.secretary_details?.map((item) => item.reg_id) || [];
 
       const userRoleId = parsedData?.user_role_id;
 
-      console.log("Extracted regIds:", regIds); // Debugging
-      console.log("Extracted userRoleId:", userRoleId); // Debugging
-
+ 
       if (regIds.length > 0) {
-        setRegId(regIds); // Set the state with extracted reg_id array
+        setRegId(regIds); 
       }
     }
   }, []);
 
-  // New function to get public notifications for Student Secretary
+ 
   const getPublicNotifications = async () => {
     try {
       const payload = {
-        role_id: [8], // Assuming Student Secretary role_id is 2
+        role_id: [8], 
       };
       const response = await apiClient.post("get-push-notifications/", payload);
       const data = response.data;
 
-      // Filter notifications for Student Secretary role
+    
       const publicNotifs = data.filter(
         (notification) => notification.roles[0] === 8
       );
 
-      console.log(publicNotifs, "Student Secretary Notifications");
+    
 
       setPublicNotifications(publicNotifs);
 
-      // Extract unique categories and split comma-separated categories
+     
       const allCategories = publicNotifs.flatMap((notification) =>
         notification.category.split(",").map((cat) => cat.trim())
       );
@@ -1727,7 +1723,7 @@ const Dashboard = () => {
     }
   };
 
-  // Filter notifications based on active category
+ 
   const getFilteredNotifications = () => {
     if (activeCategory === "all") {
       return publicNotifications;
@@ -1743,11 +1739,11 @@ const Dashboard = () => {
   const grtCommitiData = useCallback(
     async (regIds) => {
       try {
-        if (!regIds || regIds.length === 0) return; // Prevent empty calls
+        if (!regIds || regIds.length === 0) return; 
 
         const allCommityMember = [];
         for (const regId of regIds) {
-          console.log(`Fetching data for reg_id: ${regId}`);
+        
 
           const response = await apiClient.get(
             `entity-registration-detailed-page/?reg_id=${regId}`
@@ -1762,7 +1758,7 @@ const Dashboard = () => {
           setCommity(allCommityMember); // Only update if data is different
         }
 
-        console.log(allCommityMember, "[commityMember]");
+      
       } catch (error) {
         console.error("Error fetching data:", error);
       }
@@ -1842,7 +1838,7 @@ const Dashboard = () => {
 
   // Function to handle entity selection from popup
   const handleEntitySelect = (selectedRegId) => {
-    console.log(`Selected entity with reg_id: ${selectedRegId}`);
+  
 
     if (currentAction === "banner" && bannerFile) {
       handleBannerUpload(selectedRegId);
@@ -1921,7 +1917,7 @@ const Dashboard = () => {
         setMediaData((prevData) =>
           Array.isArray(prevData) ? [...prevData, allMedia] : [allMedia]
         );
-        console.log(allMedia, "[]");
+      
       }
     } catch (error) {
       console.log(error, "ENTITY MEDIA ERROR");
@@ -2049,7 +2045,7 @@ const Dashboard = () => {
               onChange={(info) => {
                 const { status } = info.file;
                 if (status !== "uploading") {
-                  console.log(info.file, info.fileList);
+                 
                 }
                 if (status === "done") {
                   message.success(
@@ -2196,7 +2192,7 @@ const Dashboard = () => {
               onChange={(info) => {
                 const { status } = info.file;
                 if (status !== "uploading") {
-                  console.log(info.file, info.fileList);
+                 
                 }
                 if (status === "done") {
                   message.success(

@@ -438,9 +438,9 @@ const RegisterNewEntity = () => {
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    console.log(`Input changed: ${name} = ${value}`);
+  
 
-    // Convert to uppercase for specific fields
+   
     const finalValue = shouldConvertToUppercase(name)
       ? value.toUpperCase()
       : value;
@@ -1018,7 +1018,7 @@ const RegisterNewEntity = () => {
   };
 
   const validateForm = () => {
-    console.log("🔍 Starting form validation...");
+  
 
     const requiredFields = [
       "entity",
@@ -1062,7 +1062,7 @@ const RegisterNewEntity = () => {
       if (errorMessage) {
         validationErrors[field] = errorMessage;
         isValid = false;
-        console.log(`❌ Field ${field} is invalid: ${errorMessage}`);
+     
       } else {
         console.log(`✅ Field ${field} is valid`);
       }
@@ -1073,7 +1073,7 @@ const RegisterNewEntity = () => {
       validationErrors.acknowledgement =
         "You must acknowledge the statement to proceed";
       isValid = false;
-      console.log("❌ Acknowledgement not agreed");
+     
     } else {
       console.log("✅ Acknowledgement agreed");
     }
@@ -1081,17 +1081,13 @@ const RegisterNewEntity = () => {
     // Update errors state
     setErrors(validationErrors);
 
-    console.log("📋 Form validation result:", {
-      isValid,
-      errors: validationErrors,
-    });
-    console.log("📊 Current form data:", formData);
+ 
 
     return isValid;
   };
 
   const handleClear = () => {
-    console.log("🧹 Clearing form...");
+   
     setFormData({
       entity: "",
       entity_name: "",
@@ -1142,7 +1138,7 @@ const RegisterNewEntity = () => {
 
   // Modified PDF generation function to accept entcr_id parameter
   const generatePDF = (entcrId) => {
-    console.log("📄 Generating PDF with entcr_id:", entcrId);
+   
     const doc = new jsPDF();
 
     // Use entcr_id from API response as reference number
@@ -1386,7 +1382,7 @@ const RegisterNewEntity = () => {
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      console.log("✅ PDF generated and downloaded:", filename);
+    
       return filename;
     } catch (err) {
       console.error("❌ Error downloading PDF:", err);
@@ -1398,29 +1394,19 @@ const RegisterNewEntity = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    console.log("🚀 Form submission started...");
-    console.log("📝 Current form data:", formData);
-    console.log("✅ Acknowledgement:", acknowledgement);
-    console.log("🎯 Selected SDGs:", selectedSDGs);
-    console.log("📋 Objectives:", objectivePoints);
-
-    // Reset any previous loading state
+ 
     setIsLoading(false);
 
     // Validate form
     const isFormValid = validateForm();
-    console.log("🔍 Form validation result:", isFormValid);
+
 
     if (!isFormValid) {
-      console.log("❌ Form validation failed, showing error popup");
+    
 
-      // Find first error field and scroll to it
+     
       const firstErrorField = Object.keys(errors).find((key) => errors[key]);
-      console.log(
-        "🎯 First error field:",
-        firstErrorField,
-        errors[firstErrorField]
-      );
+     
 
       if (firstErrorField && formRef.current) {
         const errorElement = formRef.current.querySelector(
@@ -1428,7 +1414,7 @@ const RegisterNewEntity = () => {
         );
         if (errorElement) {
           errorElement.scrollIntoView({ behavior: "smooth", block: "center" });
-          console.log("📍 Scrolled to error field:", firstErrorField);
+        
         }
       }
 
@@ -1444,7 +1430,7 @@ const RegisterNewEntity = () => {
     }
 
     try {
-      console.log("✅ Form is valid, starting API call...");
+     
       setIsLoading(true);
 
       // Prepare payload - send department as primary key (the selected department ID)
@@ -1472,14 +1458,14 @@ const RegisterNewEntity = () => {
       delete modifiedPayload.selected_sdgs;
       delete modifiedPayload.objectives;
 
-      console.log("📤 Sending payload:", modifiedPayload);
+    
       setSubmittedData(JSON.stringify(modifiedPayload, null, 2));
 
       const response = await apiClient.post(
         "entity-requests/",
         modifiedPayload
       );
-      console.log("📥 API Response:", response);
+     
 
       if (response.status !== 201 && response.status !== 200) {
         throw new Error(`API returned status ${response.status}`);
@@ -1487,10 +1473,7 @@ const RegisterNewEntity = () => {
 
       // Extract entcr_id from API response
       const entcrId = response.data?.entcr_id;
-      console.log("🆔 Received entcr_id from API:", entcrId);
-
-      console.log("✅ API call successful, generating PDF...");
-      // Pass entcr_id to PDF generation function
+    
       const filename = generatePDF(entcrId);
 
       setAlertPopup({
@@ -1501,7 +1484,7 @@ const RegisterNewEntity = () => {
         downloadInfo: filename,
       });
 
-      console.log(" Form submission completed successfully!");
+    
     } catch (error) {
       console.error("❌ Form submission error:", error);
       console.error("Error details:", {
@@ -1531,7 +1514,7 @@ const RegisterNewEntity = () => {
       });
     } finally {
       setIsLoading(false);
-      console.log("🏁 Form submission process completed");
+    
     }
   };
 
@@ -1551,10 +1534,10 @@ const RegisterNewEntity = () => {
   useEffect(() => {
     const fetchEntityData = async () => {
       try {
-        console.log("📡 Fetching entity data...");
+      
         const response = await apiClient.get("entity-types/");
         setEntityData(response.data);
-        console.log("✅ Entity data loaded:", response.data);
+      
       } catch (error) {
         console.error("❌ Error fetching entity data:", error);
       }
@@ -1562,10 +1545,10 @@ const RegisterNewEntity = () => {
 
     const fetchDepartments = async () => {
       try {
-        console.log("📡 Fetching departments...");
+      
         const response = await apiClient.get("departments/");
         setDepartments(response.data);
-        console.log("✅ Departments loaded:", response.data);
+       
       } catch (error) {
         console.error("❌ Error fetching departments:", error);
       }
@@ -1573,10 +1556,10 @@ const RegisterNewEntity = () => {
 
     const getCurrentSession = async () => {
       try {
-        console.log("📡 Fetching current session...");
+       
         const response = await apiClient.get("current_session/");
         setCurrentSession(response.data.session_code);
-        console.log("✅ Current session loaded:", response.data.session_code);
+       
       } catch (error) {
         console.error("❌ Error fetching current session:", error);
       }
@@ -1584,10 +1567,10 @@ const RegisterNewEntity = () => {
 
     const getAllSdgs = async () => {
       try {
-        console.log("📡 Fetching SDGs...");
+      
         const response = await apiClient.get("/get/all/sdg");
         setSdgData(response?.data);
-        console.log("✅ SDGs loaded:", response?.data);
+      
       } catch (error) {
         console.error("❌ Error fetching SDGs:", error);
       }

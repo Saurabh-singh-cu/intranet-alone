@@ -34,7 +34,7 @@ const ProfilePage = () => {
   const getResultStarCount = async () => {
     try {
       const response = await apiClient.get("get-all-entity-ratings/");
-      console.log("API Response:", response.data);
+    
 
       // Store the ratings data
       if (response.data && Array.isArray(response.data)) {
@@ -56,23 +56,17 @@ const ProfilePage = () => {
   };
 
   const calculateStarCount = (ratingsData, secretaryDetails) => {
-    console.log("Calculating star count...");
-    console.log("Ratings Data:", ratingsData);
-    console.log("Secretary Details:", secretaryDetails);
-
-    // Find matching entity in ratings data by comparing entity names
+  
     const matchingRating = ratingsData.find((rating) => {
       return secretaryDetails.some((detail) => {
         const apiEntityName = rating.entity_name.toLowerCase().trim();
         const localEntityName = detail.registration_name.toLowerCase().trim();
-        console.log(`Comparing: "${apiEntityName}" with "${localEntityName}"`);
+       
         return apiEntityName === localEntityName;
       });
     });
 
-    console.log("Matching Rating Found:", matchingRating);
-
-    // Default to 1 star
+   
     let stars = 1;
     let calculatedTotal = 0;
 
@@ -81,17 +75,17 @@ const ProfilePage = () => {
       matchingRating.ratings_data &&
       Array.isArray(matchingRating.ratings_data)
     ) {
-      // Sum up all ratings from all questions
+     
       calculatedTotal = matchingRating.ratings_data.reduce((sum, item) => {
         const rating = parseInt(item.rating) || 0;
-        console.log(`Question: "${item.question}", Rating: ${rating}`);
+      
         return sum + rating;
       }, 0);
 
-      console.log("Total Rating Sum:", calculatedTotal);
+    
       setTotalRating(calculatedTotal);
 
-      // Determine star count based on total rating
+     
       if (calculatedTotal >= 61) {
         stars = 5;
       } else if (calculatedTotal >= 51 && calculatedTotal <= 60) {
@@ -101,13 +95,13 @@ const ProfilePage = () => {
       } else if (calculatedTotal >= 31 && calculatedTotal <= 40) {
         stars = 2;
       } else {
-        stars = 1; // Less than 30 or any other case
+        stars = 1; 
       }
     } else {
       console.log("No matching entity found or no ratings data available");
     }
 
-    console.log("Final Star Count:", stars);
+   
     setStarCount(stars);
   };
 
@@ -268,6 +262,7 @@ const ProfilePage = () => {
             <div>
               {canDownloadCertificates() && (
                 <div className={styles.certificateButtonsContainer}>
+
                   <button
                     className={`${styles.certificateButton} ${styles.establishmentButton}`}
                     onClick={downloadEstablishmentCertificate}
@@ -275,6 +270,9 @@ const ProfilePage = () => {
                     <span className={styles.buttonIcon}>📜</span>
                     Download Establishment Certificate
                   </button>
+
+
+
                   {/* <button
                     className={`${styles.certificateButton} ${styles.excellenceButton}`}
                     onClick={downloadExcellenceCertificate}

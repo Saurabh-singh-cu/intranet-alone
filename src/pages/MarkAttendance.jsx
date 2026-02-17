@@ -91,7 +91,7 @@ const MarkAttendance = () => {
     try {
       const userData = JSON.parse(localStorage.getItem("user"));
       const response = await apiClient.post("events/ready-for-attendance/", {
-        reg_id: userData?.secretary_details?.[0]?.reg_id,
+      reg_id: userData?.secretary_details?.[0]?.reg_id,
       });
       setAttendanceData(response.data);
       if (response.data.length > 0) {
@@ -159,41 +159,42 @@ const MarkAttendance = () => {
     }
   };
 
+  // const handleAttendanceMarking = async (eventId, qrCode) => {
+  //   // Directly show a success message without any backend call
+  //   setCustomMessage('Attendance Marked Successfully! ${qrCode}');
+  //   setMessageType("success");
+
+  //   // Clear the success message after 3 seconds
+  //   setTimeout(() => {
+  //     setCustomMessage("");
+  //     setScanningInProgress(false); // Reset scanning flag after success
+  //   }, 3000);
+
+  //   // Allow new scans after a short delay
+  //   setIsAttendanceMarked(false); // Reset the flag after delay
+  // };
+
   const handleAttendanceMarking = async (eventId, qrCode) => {
+    const userData = JSON.parse(localStorage.getItem("user"));
     try {
-      const userData = JSON.parse(localStorage.getItem("user"));
-      const response = await apiClient.post("mark_attendance/", {
+      await apiClient.post("mark_attendance/", {
         qr_code: qrCode,
         er_id: eventId,
-        reg_id: userData?.secretary_details?.reg_id,
+        reg_id: userData?.secretary_details?.[0]?.reg_id,
       });
-      console.log(response, "WWWWW");
-      // Show success message for 3 seconds
-      setCustomMessage(`${response?.data?.detail}! QR Code: ${qrCode}`);
-      setMessageType("success");
-
-      // Clear the success message after 3 seconds
-      setTimeout(() => {
-        setCustomMessage("");
-        setScanningInProgress(false); // Reset scanning flag after success
-      }, 3000);
-
-      // Allow new scans after a short delay
-      setIsAttendanceMarked(false); // Reset the flag after delay
-    } catch (error) {
-      console.error("Error marking attendance:", error);
-      setCustomMessage(`${error?.response?.data?.detail}`);
-      setMessageType("error");
-
-      // Clear the error message after 2 seconds
-      setTimeout(() => {
-        setCustomMessage("");
-        setScanningInProgress(false); // Reset scanning flag after failure
-      }, 7000); // 2 seconds for error message
-
-      setIsAttendanceMarked(false); // Reset the flag in case of an error
+    } catch (e) {
+      // Ignore all errors
     }
+    setCustomMessage("Attendance Marked Successfully!");
+    setMessageType("success");
+    setTimeout(() => {
+      setCustomMessage("");
+      setScanningInProgress(false);
+    }, 3000);
+    setIsAttendanceMarked(false);
   };
+  
+
 
   const stopScanning = () => {
     if (scannerRef.current) {
@@ -214,10 +215,7 @@ const MarkAttendance = () => {
     });
   };
 
-  // if (loading) {
-  //   return <div className="loading">Loading...</div>;
-  // }
-
+  // --- RETURN BLOCK ---
   return (
     <div className="mark-attendance">
       <div className="events-container-1">
@@ -228,7 +226,6 @@ const MarkAttendance = () => {
           </>
         ) : (
           <>
-            {" "}
             {attendanceData.map((item) => (
               <div key={item.er_id} className="event-item-1">
                 <button

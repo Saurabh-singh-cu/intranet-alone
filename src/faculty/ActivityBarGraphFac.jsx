@@ -31,7 +31,7 @@ const ActivityBarGraphFac = () => {
         `/monthly_activity_analytics/?reg_id=${regId}`
       );
 
-      console.log(response?.data, "((((((((((((((((((((((((((");
+    
 
       if (response?.data?.monthly_activity) {
         const transformedData = Object.entries(

@@ -29,7 +29,7 @@ const FacultyDashboard = () => {
       try {
         const getuser = JSON.parse(localStorage.getItem("user"));
         setUserName(getuser);
-        console.log(getuser, "USER NAME");
+       
         
         if (getuser && getuser.role_name === "Faculty Advisory") {
           setUserDetails(getuser);
@@ -63,7 +63,7 @@ const FacultyDashboard = () => {
 
         const allCommityMember = [];
         for (const regId of regIds) {
-          console.log(`Fetching data for reg_id: ${regId}`);
+         
 
           const response = await apiClient.get(
             `entity-registration-detailed-page/?reg_id=${regId}`
@@ -78,7 +78,7 @@ const FacultyDashboard = () => {
           setCommity(allCommityMember);
         }
 
-        console.log(allCommityMember, "[commityMember]");
+      
       } catch (error) {
         console.error("Error fetching committee data:", error);
         setError("Failed to fetch committee data");
@@ -91,12 +91,12 @@ const FacultyDashboard = () => {
     const storedData = localStorage.getItem("user");
     if (storedData) {
       const parsedData = JSON.parse(storedData);
-      console.log("Parsed LocalStorage Data:", parsedData);
+    
 
       const regIds =
         parsedData?.faculty_advisory_details?.map((item) => item.reg_id) || [];
 
-      console.log("Extracted regIds:", regIds);
+     
 
       if (regIds.length > 0) {
         setRegId(regIds);

@@ -910,7 +910,7 @@ const NewAdminDashboard = () => {
   const userCount = async () => {
     try {
       const response = await apiClient.get("/user_create");
-      console.log(response, "USERS");
+    
       setUserCount1(response?.data);
     } catch (error) {
       console.log(error);
@@ -925,7 +925,7 @@ const NewAdminDashboard = () => {
     try {
       setLoading(true);
       const response = await apiClient.get("/all-proposed-calendar/");
-      console.log(response, "ADMIN CALENDAR RESPONSE");
+    
       setProposedCalendar(response?.data || []);
     } catch (error) {
       console.log("Error fetching calendar:", error);

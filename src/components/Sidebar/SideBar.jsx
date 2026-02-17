@@ -156,6 +156,12 @@ const routes = [
         icon: <MdEmojiEvents />,
         allowedRoles: ["Admin"],
       },
+      //  {
+      //   path: "/event-joinee-details-table",
+      //   name: "Event Joinee Table",
+      //   icon: <MdEmojiEvents />,
+      //   allowedRoles: ["Admin"],
+      // },
     ],
   },
   // {
@@ -194,6 +200,12 @@ const routes = [
   {
     path: "/mark-attendance",
     name: "Event Attendance",
+    icon: <MdCoPresent />,
+    allowedRoles: ["Student Secretary"],
+  },
+  {
+    path: "/ReimbursementRequest",
+    name: "Reimbursement Request",
     icon: <MdCoPresent />,
     allowedRoles: ["Student Secretary"],
   },

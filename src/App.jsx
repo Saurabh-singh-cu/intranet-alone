@@ -75,6 +75,8 @@ import WhatsappGroup from "./student/WhatsappGroup";
 import PostEvents from "./faculty/PostEvents";
 import PostEventsList from "./Admin/Dashboard/PostEventsList";
 import EventAttendence from "./Admin/Dashboard/EventAttendence";
+import EventJoineeTable from "./Admin/Dashboard/EventJoineeTable";
+import ReimbursementRequest from "./student/ReimbursementRequest";
 
 function AppContent() {
   const location = useLocation();
@@ -91,7 +93,7 @@ function AppContent() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const handleLogin = () => {
-    console.log("Login success");
+   
     setIsLoggedIn(true);
     localStorage.setItem("isLoggedIn", "true");
     setShowLogin(false);
@@ -109,7 +111,7 @@ function AppContent() {
     const getUser = JSON.parse(localStorage?.getItem("user"));
     const isCordinatorActive = getUser?.is_cordinator === "active";
 
-    console.log(isCordinatorActive, "ACTIVE");
+
     setUser(getUser);
     setIsAdmin(getUser?.role_name === "Admin");
     setIsStudentSecretary(getUser?.role_name === "Student Secretary");
@@ -374,6 +376,14 @@ function AppContent() {
               }
             />
             <Route
+              path="/event-joinee-details-table"
+              element={
+                <ProtectedRoute allowedRoles={["Admin"]} user={user}>
+                  <EventJoineeTable onShowLogin={handleShowLogin} />
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/event-published"
               element={
                 <ProtectedRoute allowedRoles={["Admin"]} user={user}>
@@ -405,6 +415,14 @@ function AppContent() {
                   user={user}
                 >
                   <RegisteredMemberList onShowLogin={handleShowLogin} />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/ReimbursementRequest"
+              element={
+                <ProtectedRoute allowedRoles={["Student Secretary"]} user={user}>
+                  <ReimbursementRequest onShowLogin={handleShowLogin} />
                 </ProtectedRoute>
               }
             />

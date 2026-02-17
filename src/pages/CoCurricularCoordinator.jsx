@@ -134,7 +134,7 @@ const CoCurricularCoordinator = () => {
   useEffect(() => {
     const getUserInfo = JSON.parse(localStorage.getItem("user"));
     setUserData(getUserInfo);
-    console.log(getUserInfo);
+  
     setPermission(getUserInfo?.permissions);
     getPublicNotifications();
   }, []);
@@ -152,7 +152,7 @@ const CoCurricularCoordinator = () => {
         (notification) => notification.roles[0] === 8
       );
 
-      console.log(publicNotifs, "DELHO");
+    
 
       setPublicNotifications(publicNotifs);
 

@@ -570,7 +570,7 @@ const PushNewsAndViews = () => {
         },
       });
 
-      console.log("News and Views created:", response.data);
+    
       setToast({
         show: true,
         type: "success",
@@ -689,7 +689,7 @@ const PushNewsAndViews = () => {
   const getFullNewsAndViews = async () => {
     try {
       const response = await apiClient.get("news-and-views/all/");
-      console.log("Fetched news and views:", response.data);
+   
       setNewsAndViews(response.data);
     } catch (error) {
       console.error("Error fetching notifications:", error);

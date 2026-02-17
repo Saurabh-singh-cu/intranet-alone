@@ -316,7 +316,7 @@ const AcademicAffairsForm = () => {
       try {
         const response = await apiClient.get("departments/");
         setDepartments(response.data);
-        console.log(response.data, "depart");
+       
       } catch (error) {
         console.error("Error fetching departments:", error);
       }

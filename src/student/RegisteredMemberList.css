@@ -1,172 +1,151 @@
-/* General Styles */
+/* Container for the whole component */
 .admin-event-approval {
-  padding: 20px;
-  width: 100%;
-  box-sizing: border-box;
-  margin-top: 66px;
+  padding: 2rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f7f8fc;
+  min-height: 100vh;
 }
 
+/* Page Title */
 .page-title {
-  font-size: 24px;
-  margin-bottom: 20px;
-  color: #333;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #4b0082; /* CU deep purple */
+  margin-bottom: 1.5rem;
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* Search and Download Container */
+/* Search + Download Button Container */
 .search-download-container {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 20px;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
+  margin-bottom: 1.5rem;
 }
 
+/* Search Container */
 .search-container {
-  flex: 1;
-  max-width: 300px;
-  min-width: 200px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .search-input {
-  width: 100%;
-  padding: 8px 12px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  font-size: 14px;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  width: 250px;
 }
 
+/* Download CSV Button */
 .download-button {
-  background-color: #4caf50;
+  padding: 0.6rem 1.2rem;
+  background-color: #6a11cb;
   color: white;
+  font-weight: 500;
   border: none;
-  padding: 8px 16px;
-  border-radius: 4px;
+  border-radius: 8px;
   cursor: pointer;
-  font-size: 14px;
-  transition: background-color 0.3s;
+  transition: background-color 0.3s ease;
 }
 
 .download-button:hover {
-  background-color: #45a049;
+  background-color: #5315b5;
 }
 
-/* Table Styles */
+/* Table Styling */
 .table-container {
   overflow-x: auto;
-  width: 100%;
-  display: block; /* Important for proper scrolling */
-  -webkit-overflow-scrolling: touch; /* For smooth scrolling on iOS */
-  max-width: 100%;
-  border: 1px solid #eee;
-  border-radius: 4px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
 }
 
 .custom-table {
   width: 100%;
-  min-width: 1000px; /* Ensure table has minimum width to trigger scrolling */
   border-collapse: collapse;
-  font-size: 14px;
-  table-layout: fixed; /* Helps with column widths */
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
-.custom-table th {
-  background-color: #f2f2f2;
-  color: #333;
-  font-weight: bold;
-  text-align: left;
-  padding: 12px 15px;
-  border-bottom: 2px solid #ddd;
-  white-space: nowrap; /* Prevent header text from wrapping */
+.custom-table thead {
+  background: linear-gradient(to right, #6a11cb, #2575fc);
+  color: white;
 }
 
+.custom-table th,
 .custom-table td {
-  padding: 10px 15px;
-  border-bottom: 1px solid #ddd;
-  word-break: break-word; /* Allow text to break to prevent overflow */
-}
-
-.custom-table tr:nth-child(even) {
-  background-color: #f9f9f9;
-}
-
-.custom-table tr:hover {
-  background-color: #f1f1f1;
-}
-
-/* Status Dropdown Styles */
-.status-dropdown {
-  padding: 6px 10px;
-  border-radius: 4px;
-  border: 1px solid #ddd;
-  font-size: 14px;
-  cursor: pointer;
-  width: 100%;
-  appearance: none;
-  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-  background-repeat: no-repeat;
-  background-position: right 8px center;
-  background-size: 16px;
-  padding-right: 30px;
-}
-
-/* Status-specific styling */
-.status-dropdown.active {
-  background-color: #d4edda;
-  color: #155724;
-  border-color: #c3e6cb;
-}
-
-.status-dropdown.inactive {
-  background-color: #fff3cd;
-  color: #856404;
-  border-color: #ffeeba;
-}
-
-/* Loading and Error States */
-.loading-container,
-.error-message {
-  padding: 20px;
+  padding: 1rem;
   text-align: center;
-  font-size: 16px;
+  border-bottom: 1px solid #eee;
+  font-size: 0.95rem;
+}
+
+.custom-table tbody tr:hover {
+  background-color: #f5f5f5;
 }
 
 .loading-cell,
 .no-data-cell {
-  text-align: center;
-  padding: 20px;
-  color: #666;
+  padding: 2rem;
+  font-style: italic;
+  color: #999;
 }
 
-/* Copyable Text */
+/* Copyable Cell with Icon */
 .copyable {
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 5px;
 }
 
 .copy-icon {
-  font-size: 16px;
-  color: #666;
-  opacity: 0.6;
-  transition: opacity 0.3s;
+  color: #6a11cb;
+  font-size: 1rem;
+  transition: transform 0.2s;
 }
 
 .copyable:hover .copy-icon {
-  opacity: 1;
+  transform: scale(1.2);
 }
 
-/* Responsive adjustments */
-@media screen and (max-width: 768px) {
-  .search-download-container {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .search-container {
-    max-width: 100%;
-    margin-bottom: 10px;
-  }
+/* Status Dropdowns */
+.status-dropdown {
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-weight: bold;
+  color: white;
+  text-transform: capitalize;
 }
 
+.status-dropdown.active {
+  background-color: #28a745; /* green */
+}
+
+.status-dropdown.inactive {
+  background-color: #dc3545; /* red */
+}
+
+/* Loading Spinner */
+.loading-container {
+  text-align: center;
+  padding: 3rem;
+  color: #6a11cb;
+  font-size: 1.2rem;
+}
+
+/* Error Message */
+.error-message {
+  color: red;
+  font-weight: bold;
+  text-align: center;
+  padding: 1rem;
+  background: #ffecec;
+  border: 1px solid #ffcccc;
+  border-radius: 6px;
+  margin-top: 1rem;
+}

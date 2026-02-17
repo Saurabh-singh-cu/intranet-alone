@@ -14,11 +14,30 @@ import {
   Flag,
   Info,
   MapPin,
+  Search,
+  Briefcase,
+  Trophy,
+  ShieldCheck,
+  Award,
+  Star,
+  Activity,
+  ArrowRight,
 } from "lucide-react";
 import styles from "./NewDashboard.module.css";
-import cf from "../assets/images/cf.jpg";
-import am from "../assets/images/am.jpg";
-import not1 from "../assets/images/not1.png";
+import DadaBhai from "../assets/images/DadaBhai.jpg";
+import AiFest from "../assets/images/AiFest.jpg";
+import AIHackFor from "../assets/images/AiHackFor.jpg";
+import BudgetManthan from "../assets/images/BudgetManthan.jpg";
+import Research from "../assets/images/Research.jpg";
+import Kriti from "../assets/images/Kriti.jpg";
+import Ansys from "../assets/images/Ansys.jpg";
+import DilSe from "../assets/images/DilSe.jpg";
+import GameJam from "../assets/images/GameJam.jpg";
+import dproto from "../assets/images/dproto.jpg";
+import YOC from "../assets/images/YOCLOGO.png";
+import socratic from "../assets/images/socratic.png";
+import Robo from "../assets/images/Robo.jpeg";
+import BrokenConsole from "../assets/images/Brokenconsole.png";
 
 import apiClient from "../config/apiClient";
 import shark from "./images/shark.png";
@@ -28,10 +47,38 @@ import sat from "./images/sat.png";
 import fest from "./images/fest.png";
 import alertI from "./images/alert.png";
 
+const AnimatedCounter = ({ end, duration = 2000 }) => {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    let startTime;
+    let animationFrame;
+
+    const animate = (timestamp) => {
+      if (!startTime) startTime = timestamp;
+      const progress = timestamp - startTime;
+      const percentage = Math.min(progress / duration, 1);
+
+      setCount(Math.floor(end * percentage));
+
+      if (progress < duration) {
+        animationFrame = requestAnimationFrame(animate);
+      } else {
+        setCount(end);
+      }
+    };
+
+    animationFrame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(animationFrame);
+  }, [end, duration]);
+
+  return <span>{count}+</span>;
+};
+
 const NewDashboard = () => {
   const [activeAccordion, setActiveAccordion] = useState(null);
-  const [currentMonth, setCurrentMonth] = useState("May");
-  const [currentYear, setCurrentYear] = useState(2025);
+  const [currentMonth, setCurrentMonth] = useState(new Date().toLocaleString("default", { month: "long" }));
+  const [currentYear, setCurrentYear] = useState(new Date().getFullYear());
   const [showCalendarModal, setShowCalendarModal] = useState(false);
   const [showAnnouncementModal, setShowAnnouncementModal] = useState(false);
   const [selectedDate, setSelectedDate] = useState(null);
@@ -40,7 +87,9 @@ const NewDashboard = () => {
   const [currentAnnouncementIndex, setCurrentAnnouncementIndex] = useState(0);
   const [activeTab, setActiveTab] = useState("announcement");
   const [currentNewsIndex, setCurrentNewsIndex] = useState(0);
+  const [currentFeatureEventIndex, setCurrentFeatureEventIndex] = useState(0);
   const [activeCategory, setActiveCategory] = useState(null);
+  const [activeEventFilter, setActiveEventFilter] = useState("All");
   const [entityCounts, setEntityCounts] = useState({
     club: 0,
     departmentSociety: 0,
@@ -57,6 +106,8 @@ const NewDashboard = () => {
   const [featureEvents, setFeatureEvents] = useState([]);
   const [calendarEvents, setCalendarEvents] = useState({});
   const [events, setEvents] = useState([]);
+  const [currentAchievementIndex, setCurrentAchievementIndex] = useState(0);
+  const [activeHighlightTab, setActiveHighlightTab] = useState("achievements");
 
   // Entity type color mapping
   const entityTypeColors = {
@@ -136,98 +187,66 @@ const NewDashboard = () => {
   const announcements = [
     {
       id: 6,
-      title: "Stay Alert, Stay Safe",
+      title: "Global Game Jam Chandigarh 2026",
       content:
-        "At #ChandigarhUniversity, the safety and well-being of our students, staff, and community remain our top priority.",
+        "Global Game Jam Chandigarh 2026 – A Celebration of Creativity & Collaboration concluded on a high note, showcasing the power of passionate minds coming together. Organised by the Office of Academic Affairs at Chandigarh University in collaboration with Broken Console Club, the dynamic 48-hour innovation sprint brought energy and excitement to campus.Students designed immersive games around the thought- provoking theme, “Mask,” pushing creative and technical boundaries.",
       from: "Alert System",
       messageTime: "1Hr ago",
       priority: "high",
-      image: alertI, // Replace with actual image import
+      image: GameJam, // Replace with actual image import
       description:
-        "An evening of innovation and ideas! Watch aspiring entrepreneurs pitch their startups to real investors. Networking session and refreshments to follow.",
-      date: "30th January, 2025",
+        "Global Game Jam Chandigarh 2026 – A Celebration of Creativity & Collaboration concluded on a high note, showcasing the power of passionate minds coming together. Organised by the Office of Academic Affairs at Chandigarh University in collaboration with Broken Console Club, the dynamic 48-hour innovation sprint brought energy and excitement to campus.Students designed immersive games around the thought- provoking theme, “Mask,” pushing creative and technical boundaries.",
+      date: "31st January- 1st February, 2026",
       time: "5:00 PM ONWARD",
       location: "Seminar Hall A",
       registerLink: "#",
     },
     {
       id: 1,
-      title: "Meet The Shark",
+      title: "Advancing Hands-on Learning in 3D Printing",
       content:
         "Join us for an exclusive session with Anupam Mittal, Founder & CEO of Shaadi.com",
       from: "Professional Society: E-Cell",
       messageTime: "2hr ago",
       priority: "high",
-      image: shark, // Replace with actual image import
+      image: dproto, // Replace with actual image import
       description:
-        "Don't miss this opportunity to meet Anupam Mittal, Founder & CEO of Shaadi.com and a prominent Shark Tank India judge. Learn about entrepreneurship, business strategies, and get insights from his journey to success. The event will be held on 16th January, 2025 at 10:00 AM in the University Incubator.",
-      date: "16th January, 2025",
+        "Under the guidance of the Office of Academic Affairs, RoboX Club at Chandigarh University successfully organised a full-day “From Design to Print: 3D Printing Workshop,” empowering students with practical, industry-relevant skills in additive manufacturing. The event was graced by Prof. (Dr.) Raghuveer V R, Pro-Vice Chancellor, Academic Affairs, whose insights motivated students to embrace innovation. Dr. Ankita Sharma, Assistant Dean, Academic Affairs, encouraged participants to prioritise skill development and experiential learning.",
+      date: "3rd February, 2026",
       time: "10:00 AM ONWARD",
       location: "University Incubator",
       registerLink: "#",
     },
     {
       id: 2,
-      title: "AI in Healthcare: The Future is Now",
+      title: "Dil Se Baatcheet",
       content:
         "Explore how AI is transforming the healthcare industry with Dr. Ritu Raj, Data Scientist at IBM.",
       from: "Department of Computer Science",
       messageTime: "5hr ago",
       priority: "medium",
-      image: ai, // Replace with actual image import
+      image: DilSe, // Replace with actual image import
       description:
-        "This seminar will dive deep into the impact of Artificial Intelligence in revolutionizing diagnosis, treatment, and patient care. Don't miss the chance to interact with an expert from IBM and understand what the future holds.",
-      date: "20th January, 2025",
+        "“Dil Se Baatcheet,” organised by the Baatcheet Club under the guidance of the Office of Academic Affairs at Chandigarh University, was successfully conducted at the D8 Stairs area, creating a safe and inclusive space for meaningful dialogue. Centred on self-reflection, inner peace, trust, and emotional well-being, the session encouraged students to open up, listen with empathy, and connect beyond academics. With enthusiastic participation and interactive activities, the initiative reinforced the importance of community support and mental wellness on campus.",
+      date: "6th February, 2026",
       time: "2:00 PM - 4:00 PM",
       location: "Auditorium Hall B",
       registerLink: "#",
     },
     {
       id: 3,
-      title: "Alumni Homecoming: 10-Year Reunion Alumni Meet",
+      title: "Hands-on Workshop on ANSYS Basics",
       content:
         "After a decade of growth and success, our alumni have come together to celebrate their journey, reconnect with old friends, and relive the unforgettable memories of their time at Chandigarh University.",
       from: "Student Affairs Committee",
       messageTime: "1 day ago",
       priority: "high",
-      image: ali, // Replace with actual image import
+      image: Ansys, // Replace with actual image import
       description:
-        "Join us for 'Sanskriti'—a cultural extravaganza featuring music bands, dance groups, drama performances, and food stalls. Fun competitions and celebrity guest appearances await!",
-      date: "25th January, 2025",
+        "The Mechanical Engineering Department at Chandigarh University successfully organised a Hands-on Workshop on ANSYS Basics, giving students practical exposure to simulation fundamentals. The workshop went beyond software training, focusing on building a strong conceptual foundation. Participants explored key aspects such as modelling, meshing, boundary conditions, and result interpretation, gaining clarity on the physics behind simulations.",
+      date: "10th February, 2026",
       time: "All Day Event",
       location: "Main Ground",
-      registerLink: "#",
-    },
-    {
-      id: 4,
-      title: " #CapitalSummit2025 ",
-      content:
-        "The North India's biggest Incubator and #CapitalSummit2025 commenced with an inspiring welcome address by Rajya Sabha MP and Hon'ble Chancellor of Chandigarh University, Shri Satnam Singh Sandhu ( @satnamsandhuchd ).",
-      from: "Chandigarh University",
-      messageTime: "3 days ago",
-      priority: "low",
-      image: sat, // Replace with actual image import
-      description:
-        "Get guidance from TCS professionals on writing impactful resumes, common mistakes to avoid, and tips for standing out. Please bring your laptops.",
-      date: "18th January, 2025",
-      time: "11:00 AM - 1:00 PM",
-      location: "T&P Lab, 2nd Floor",
-      registerLink: "#",
-    },
-    {
-      id: 5,
-      title: "CU Fest 2025",
-      content:
-        "CU Fest 2025 is about to hit all the right notes as the sensational Jubin Nautiyal takes the stage!",
-      from: "CU FEST 2025",
-      messageTime: "4 days ago",
-      priority: "medium",
-      image: fest, // Replace with actual image import
-      description:
-        "Explore the cutting-edge projects by our graduating batch, ranging from AI, IoT, to sustainable solutions. Open for all students and faculty.",
-      date: "22nd January, 2025",
-      time: "10:00 AM - 3:00 PM",
-      location: "Exhibition Hall, Block C",
       registerLink: "#",
     },
   ];
@@ -238,6 +257,8 @@ const NewDashboard = () => {
       participants: ["G", "D", "T"],
       additionalCount: 5,
       content: "Discussion about various club activities and events.",
+      trending: true,
+      lastActive: "Active 5m ago"
     },
     {
       title: "Community",
@@ -245,6 +266,8 @@ const NewDashboard = () => {
       additionalCount: 3,
       content:
         "Discussion forum for all Chandigarh University Student Tech Community & Community.",
+      trending: false,
+      lastActive: "Active 1h ago"
     },
     {
       title: "Department Society",
@@ -252,6 +275,8 @@ const NewDashboard = () => {
       additionalCount: 2,
       content:
         "Discussion forum for all Chandigarh University Student Department Society.",
+      trending: false,
+      lastActive: "Active 3h ago"
     },
     {
       title: "Professional Society (Student Chapters)",
@@ -259,7 +284,62 @@ const NewDashboard = () => {
       additionalCount: 2,
       content:
         "Discussion forum for all Chandigarh University Student Chapters.",
+      trending: false,
+      lastActive: "Active 1d ago"
     },
+  ];
+
+  const trendingClubs = [
+    { id: 1, name: "Young Orators Chandigarh University Club", members: "1315 Members", category: "Communication & Media", logo: YOC },
+    { id: 2, name: "Robo Chandigarh University Club", members: "249 Members", category: "Robotics", logo: Robo },
+    { id: 3, name: "Socratic Circle Chandigarh University Club", members: "131 Members", category: "Communication & Media", logo: socratic },
+    // { id: 4, name: "Baat Cheet Chandigarh University Club", members: "500 Members", category: "Health & Wellness", logo: "../assets/images/BC logo.png" },
+    { id: 5, name: "Broken Console", members: "500 Members", category: "Game-Development", logo: BrokenConsole },
+  ];
+
+  const achievements = [
+    {
+      id: 1,
+      title: "Gold Glory at IndiaSkills 2026",
+      description: "Chandigarh University proudly celebrates Shaik Dad Khalandar, a Mechatronics Engineering student, for his outstanding achievement at IndiaSkills 2026. After clearing screening, district, and zonal rounds, he secured the Gold Medal at the state level, representing Andhra Pradesh in the mechatronics trade. Showcasing excellence in automation, robotics, and industrial control systems, he also earned a cash prize of ₹20,000.",
+      image: DadaBhai,
+      date: "February 2026",
+      icon: "🏆"
+    },
+    {
+      id: 2,
+      title: "Representing Innovation at AI Summit 2026",
+      description: "Chandigarh University students continue to create impact across emerging domains with a globally aware and industry-aligned education. Om Prakash Badal, MBA Flagship (4th Semester), represented the university at the eLets AI Summit and Impact AI Summit 2026 in New Delhi, gaining exposure to advancements in artificial intelligence and digital transformation.",
+      image: Research,
+      date: "February 2026",
+      icon: "📄"
+    },
+    {
+      id: 3,
+      title: "Inter-University Sports Meet",
+      description: "Excellence takes many forms, and Chandigarh University students and alumni continue to shine across disciplines. The Kirti Chakra conferred upon Arshdeep Singh Gill of Indian Army stands as a powerful testament to courage, leadership, and selfless service to the nation.",
+      image: Kriti,
+      date: "February 2026",
+      icon: "🥇"
+    },
+  ];
+
+  const userClubs = [
+    { id: 1, name: "Coding Club", role: "Core Member", icon: "💻" },
+    { id: 2, name: "Photography Society", role: "Volunteer", icon: "📸" },
+    { id: 3, name: "Aikya - Community", role: "Member", icon: "🤝" },
+  ];
+
+  const pendingTasks = [
+    { id: 1, title: "Submit Club Registration Form", deadline: "Tomorrow", priority: "High" },
+    { id: 2, title: "RSVP for AI Hack Matrix", deadline: "Feb 15", priority: "Medium" },
+    { id: 3, title: "Complete Profile Verification", deadline: "Feb 20", priority: "Low" },
+  ];
+
+  const recommendedItems = [
+    { id: 1, name: "Robotics Club", category: "Tech", match: "95% Match" },
+    { id: 2, name: "Entrepreneurship Cell", category: "Professional", match: "88% Match" },
+    { id: 3, name: "Music Society", category: "Cultural", match: "82% Match" },
   ];
 
   const newsItems = [
@@ -269,7 +349,7 @@ const NewDashboard = () => {
         "Chandigarh University becomes India's First ABET Accredited Private University",
       content:
         "CU has earned the Accreditation Board for Engineering and Technology (ABET) recognition for its nine engineering programmes, highest in India.",
-      image: cf,
+      image: AiFest,
       date: "April 10, 2025",
       category: "Achievement",
     },
@@ -278,22 +358,48 @@ const NewDashboard = () => {
       title: "University Ranks #1 in Placement Records",
       content:
         "Our university has achieved the highest placement record this year with over 95% students placed in top companies with excellent packages.",
-      image: am,
+      image: AIHackFor,
       date: "April 5, 2025",
       category: "Placement",
     },
     {
       id: 3,
-      title: "International Conference on Emerging Technologies",
+      title: "Budget Manthan 2026 at Chandigarh University",
       content:
-        "The university is hosting an international conference on emerging technologies next month with speakers from MIT, Stanford, and Google.",
-      image: not1,
-      date: "April 2, 2025",
+        "Budget Manthan 2026 witnessed insightful discussions on the Union Budget and its impact on industry and society. The event was enriched by the presence of distinguished leaders including Sanjay Kathuria (Founder, Profits First), CMA Anil Kumar Sharma (Founder, ANIL SHARMA and Co.), Dr. Swati Singh (UL Standards & Engagement), Mr. Abhineet Shukla (CFO, Hero Steels Limited), and Mr. Partap Krishan Aggarwal (Founder & CEO, IDS Infotech Limited).",
+      image: BudgetManthan,
+      date: "February 6, 2026",
       category: "Event",
     },
   ];
 
-  console.log("HELLO");
+  const linkedInPosts = [
+    {
+      id: 1,
+      title: "AI Fest 2026 has officially begun — and the future just got a new face.",
+      description: "Chandigarh University marked a historic moment with the inauguration of India’s first AI Fest 2026, setting the stage for innovation, imagination and intelligent futures. Adding a powerful visual identity to the celebration, CU proudly unveiled its official AI Fest mascot — AI-Bro.",
+      image: AiFest,
+      date: "February 19-21, 2026",
+      link: "https://www.linkedin.com/posts/chandigarh-university_aifest2026-aifest-aibro-activity-7420038078792167424-Xje7?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD24T2gBgHRirxE0iypBtZpJCTxUE20eauk"
+    },
+    {
+      id: 2,
+      title: "Chandigarh University is hosting AI Hack Matrix, a pre-event bootcamp",
+      description: "As part of AI FEST and INNOVFEST 2026, Chandigarh University is hosting AI Hack Matrix, a pre-event bootcamp dedicated to using artificial intelligence to address real world challenges. Scheduled from 2nd to 4th February 2026 on campus, the initiative reflects a strong commitment to innovation that serves society.",
+      image: AIHackFor,
+      date: "February 2-4, 2026",
+      link: "https://www.linkedin.com/posts/chandigarh-university_aifest-innovfest-aihackmatrix-activity-7423594537597562880-9lkg?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD24T2gBgHRirxE0iypBtZpJCTxUE20eauk"
+    },
+    {
+      id: 3,
+      title: "International Collaboration with MIT & Stanford",
+      description: "Budget Manthan 2026 witnessed insightful discussions on the Union Budget and its impact on industry and society. The event was enriched by the presence of distinguished leaders including Sanjay Kathuria (Founder, Profits First), CMA Anil Kumar Sharma (Founder, ANIL SHARMA and Co.), Dr. Swati Singh (UL Standards & Engagement), Mr. Abhineet Shukla (CFO, Hero Steels Limited), and Mr. Partap Krishan Aggarwal (Founder & CEO, IDS Infotech Limited).",
+      image: BudgetManthan,
+      date: "February 6, 2026",
+      link: "https://www.linkedin.com/posts/chandigarh-university_budgetmanthan-budgetmanthan2026-sanjaykathuria-activity-7425109045100896256-2vg4?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD24T2gBgHRirxE0iypBtZpJCTxUE20eauk"
+    },
+  ];
+
 
   // Calendar data generation
   const daysOfWeek = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -325,8 +431,8 @@ const NewDashboard = () => {
           month === 0
             ? "December"
             : new Date(year, month - 1, 1).toLocaleString("default", {
-                month: "long",
-              }),
+              month: "long",
+            }),
         current: false,
         events: [],
       });
@@ -374,8 +480,8 @@ const NewDashboard = () => {
           month === 11
             ? "January"
             : new Date(year, month + 1, 1).toLocaleString("default", {
-                month: "long",
-              }),
+              month: "long",
+            }),
         current: false,
         events: [],
       });
@@ -453,9 +559,9 @@ const NewDashboard = () => {
   const userData = () => {
     const getUser = JSON.parse(localStorage.getItem("user"));
     if (getUser?.user_name) {
-      setLoggedInUser(true);
+      setLoggedInUser(getUser);
     } else {
-      setLoggedInUser(false);
+      setLoggedInUser(null);
     }
   };
 
@@ -648,6 +754,31 @@ const NewDashboard = () => {
     };
   }, [isHovering, newsAndViews.length, newsItems.length]);
 
+  const renderCalendarDays = () => {
+    return calendarDays.map((day, index) => (
+      <div
+        key={index}
+        className={`${styles.calendarDay} ${!day.current ? styles.otherMonth : ""
+          } ${day.events.length > 0 ? styles.hasEvents : ""}`}
+        onClick={() => day.current && handleDateClick(day)}
+      >
+        <span className={styles.dayNumber}>{day.day}</span>
+        {day.events.length > 0 && (
+          <div className={styles.eventIndicators}>
+            {day.events.slice(0, 2).map((event, i) => (
+              <span
+                key={i}
+                className={styles.eventDot}
+                style={{ backgroundColor: event.color }}
+                title={event.entity_type}
+              ></span>
+            ))}
+          </div>
+        )}
+      </div>
+    ));
+  };
+
   return (
     <div
       className={
@@ -656,627 +787,555 @@ const NewDashboard = () => {
           : styles.dashboardContainerLoggedOut
       }
     >
-      <div className={styles.contentGrid}>
-        <div className={styles.announcementSection}>
-          <div className={styles.sectionHeader}>
-            <h2>Feature Events</h2>
-            <div className={styles.carouselControls}>
-              <div className={styles.carouselIndicators}>
-                {(featureEvents.length > 0 ? featureEvents : announcements).map(
-                  (_, index) => (
-                    <span
-                      key={index}
-                      className={`${styles.indicator} ${
-                        currentAnnouncementIndex === index
-                          ? styles.activeIndicator
-                          : ""
-                      }`}
-                      onClick={() => setCurrentAnnouncementIndex(index)}
-                    ></span>
-                  )
-                )}
+      {!loggedInUser ? (
+        <>
+          <div className={styles.heroSection}>
+            <div className={styles.heroContent}>
+              <h1 className={styles.heroTitle}>Explore. Engage. Excel.</h1>
+              <p className={styles.heroSubtitle}>
+                Discover 40+ Clubs, 5 Communities & 100+ Department Societies.
+                Join the vibrant ecosystem of Chandigarh University.
+              </p>
+
+              <div className={styles.heroActions}>
+                <button className={styles.primaryBtn} onClick={() => window.location.href = '/clubs'}>
+                  Explore Clubs <ArrowRight size={20} />
+                </button>
+                <button className={styles.secondaryBtn} onClick={() => window.location.href = '/communities'}>
+                  Join Community
+                </button>
+              </div>
+
+              {/* <div className={styles.trustIndicators}>
+                <div className={styles.trustBadge}>
+                  <ShieldCheck size={18} /> <span>NAAC A++</span> Accredited
+                </div>
+                <div className={styles.trustBadge}>
+                  <Award size={18} /> Ranked <span>#1</span> in Placements
+                </div>
+                <div className={styles.trustBadge}>
+                  <Star size={18} /> <span>4.8/5</span> Student Satisfaction
+                </div>
+              </div> */}
+            </div>
+          </div>
+
+          <div className={styles.metricsSection} style={{ marginTop: '-3rem', position: 'relative', zIndex: 10, padding: '0 2rem' }}>
+            <div className={styles.metricCardsGrid}>
+              <div
+                onClick={redirectToClubs}
+                className={`${styles.metricCard} ${styles.card1}`}
+                style={{ background: 'white', border: '1px solid #e2e8f0', color: '#1e293b' }}
+              >
+                <div className={styles.cardContent}>
+                  <div className={styles.cardInfo}>
+                    <h2 className={styles.cardCount} style={{ color: '#4f46e5' }}>{entityCounts.club}</h2>
+                    <div className={styles.cardCategory} style={{ color: '#64748b' }}>CO-CURRICULAR</div>
+                    <p className={styles.cardTitle}>Clubs</p>
+                    <span className={styles.cardDescription} style={{ color: '#94a3b8' }}>Active this semester</span>
+                  </div>
+                  <div className={styles.cardIconContainer}>
+                    <Flag className={styles.cardIcon} style={{ color: '#4f46e5' }} />
+                  </div>
+                </div>
+              </div>
+
+              <div
+                onClick={redirectToCommunities}
+                className={`${styles.metricCard} ${styles.card2}`}
+                style={{ background: 'white', border: '1px solid #e2e8f0', color: '#1e293b' }}
+              >
+                <div className={styles.cardContent}>
+                  <div className={styles.cardInfo}>
+                    <h2 className={styles.cardCount} style={{ color: '#ec4899' }}>{entityCounts.community}</h2>
+                    <div className={styles.cardCategory} style={{ color: '#64748b' }}>COMMUNITY</div>
+                    <p className={styles.cardTitle}>Communities</p>
+                    <span className={styles.cardDescription} style={{ color: '#94a3b8' }}>Join the conversation</span>
+                  </div>
+                  <div className={styles.cardIconContainer}>
+                    <Users className={styles.cardIcon} style={{ color: '#ec4899' }} />
+                  </div>
+                </div>
+              </div>
+
+              <div
+                onClick={redirectToDepartmentSociety}
+                className={`${styles.metricCard} ${styles.card3}`}
+                style={{ background: 'white', border: '1px solid #e2e8f0', color: '#1e293b' }}
+              >
+                <div className={styles.cardContent}>
+                  <div className={styles.cardInfo}>
+                    <h2 className={styles.cardCount} style={{ color: '#06b6d4' }}>
+                      {entityCounts.departmentSociety}
+                    </h2>
+                    <div className={styles.cardCategory} style={{ color: '#64748b' }}>DEPARTMENT</div>
+                    <p className={styles.cardTitle}>Societies</p>
+                    <span className={styles.cardDescription} style={{ color: '#94a3b8' }}>Academic growth</span>
+                  </div>
+                  <div className={styles.cardIconContainer}>
+                    <Briefcase className={styles.cardIcon} style={{ color: '#06b6d4' }} />
+                  </div>
+                </div>
+              </div>
+
+              <div
+                onClick={redirectToProfessionalSociety}
+                className={`${styles.metricCard} ${styles.card4}`}
+                style={{ background: 'white', border: '1px solid #e2e8f0', color: '#1e293b' }}
+              >
+                <div className={styles.cardContent}>
+                  <div className={styles.cardInfo}>
+                    <h2 className={styles.cardCount} style={{ color: '#10b981' }}>
+                      {entityCounts.professionalSociety}
+                    </h2>
+                    <div className={styles.cardCategory} style={{ color: '#64748b' }}>PROFESSIONAL</div>
+                    <p className={styles.cardTitle}>Societies</p>
+                    <span className={styles.cardDescription} style={{ color: '#94a3b8' }}>Industry ready</span>
+                  </div>
+                  <div className={styles.cardIconContainer}>
+                    <Trophy className={styles.cardIcon} style={{ color: '#10b981' }} />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </>
+      ) : (
+        <div className={styles.personalizedSection}>
+          <div className={styles.welcomeBanner}>
+            <div className={styles.welcomeText}>
+              <h1 className={styles.welcomeHeader}>
+                Welcome back, {loggedInUser.user_name || "Student"}! 👋
+              </h1>
+              <p className={styles.welcomeSubtitle}>Here's what's happening in your campus life today.</p>
+            </div>
+            <div className={styles.userProfileSummary}>
+              <div className={styles.userXP}>
+                <span className={styles.xpValue}>2,450 XP</span>
+                <div className={styles.xpBar}><div className={styles.xpProgress} style={{ width: '70%' }}></div></div>
+                <span className={styles.xpLevel}>Level 12 Explorer</span>
               </div>
             </div>
           </div>
 
-          <div
-            className={styles.announcementCarousel}
-            onMouseEnter={() => setIsHovering(true)}
-            onMouseLeave={() => setIsHovering(false)}
-          >
-            <div
-              className={styles.announcementSlides}
-              style={{
-                transform: `translateX(-${currentAnnouncementIndex * 100}%)`,
-              }}
-            >
-              {featureEvents.length > 0
-                ? featureEvents.map((event, index) => (
-                    <div
-                      key={index}
-                      className={`${styles.announcementCard} ${
-                        styles[
-                          `priority${
-                            event.status === "active" ? "high" : "medium"
-                          }`
-                        ]
-                      }`}
-                      onClick={() => handleAnnouncementClick(event)}
-                    >
-                      <div className={styles.announcementImageContainer}>
-                        <img
-                          src={event.banner || "/placeholder.svg"}
-                          alt={event.title}
-                          className={styles.announcementImage}
-                        />
-                        {event.status === "active" && (
-                          <div className={styles.announcementBadge}>Active</div>
-                        )}
+          <div className={styles.personalizedGrid}>
+            <div className={styles.personalMainCol}>
+              <div className={styles.quickStatsGrid}>
+                <div className={styles.quickStatCard}>
+                  <div className={styles.statIcon} style={{ background: '#eef2ff', color: '#4f46e5' }}>📝</div>
+                  <div className={styles.statInfo}>
+                    <h3>{pendingTasks.length}</h3>
+                    <p>Pending Tasks</p>
+                  </div>
+                </div>
+                <div className={styles.quickStatCard}>
+                  <div className={styles.statIcon} style={{ background: '#fdf2f8', color: '#ec4899' }}>📅</div>
+                  <div className={styles.statInfo}>
+                    <h3>2</h3>
+                    <p>Events Today</p>
+                  </div>
+                </div>
+                <div className={styles.quickStatCard}>
+                  <div className={styles.statIcon} style={{ background: '#f0fdf4', color: '#16a34a' }}>🏆</div>
+                  <div className={styles.statInfo}>
+                    <h3>12</h3>
+                    <p>Achievements</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className={styles.userClubsSection}>
+                <div className={styles.sectionHeader}>
+                  <h3 className={styles.sectionTitle}>Your Clubs & Societies</h3>
+                  <button className={styles.viewAllLink}>View All</button>
+                </div>
+                <div className={styles.userClubList}>
+                  {userClubs.map(club => (
+                    <div key={club.id} className={styles.userClubCard}>
+                      <div className={styles.userClubHeader}>
+                        <div className={styles.userClubIcon}>{club.icon}</div>
+                        <div>
+                          <h4 className={styles.userClubName}>{club.name}</h4>
+                          <span className={styles.userClubRole}>{club.role}</span>
+                        </div>
                       </div>
-                      <div className={styles.announcementCardContent}>
-                        {event.title && (
-                          <h3 className={styles.announcementTitle}>
-                            {event.title}
-                          </h3>
-                        )}
-                        <p className={styles.announcementContent}>
-                          {event.description}
+                      <div className={styles.userClubLink}>
+                        Go to Dashboard <ArrowRight size={14} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className={styles.personalSideCol}>
+              <div className={styles.tasksSection}>
+                <h3 className={styles.sectionTitle}>Pending Tasks</h3>
+                <div className={styles.tasksList}>
+                  {pendingTasks.map(task => (
+                    <div key={task.id} className={styles.taskItem}>
+                      <div className={`${styles.taskPriority} ${styles[task.priority.toLowerCase()]}`}></div>
+                      <div className={styles.taskInfo}>
+                        <h4 className={styles.taskTitle}>{task.title}</h4>
+                        <span className={styles.taskDeadline}>Due: {task.deadline}</span>
+                      </div>
+                      <div className={styles.taskAction}>
+                        <div className={styles.checkbox}></div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className={styles.recommendationsSection}>
+                <h3 className={styles.sectionTitle}>Recommended for You</h3>
+                <div className={styles.recommendList}>
+                  {recommendedItems.map(item => (
+                    <div key={item.id} className={styles.recommendItem}>
+                      <div className={styles.recommendInfo}>
+                        <h4 className={styles.recommendName}>{item.name}</h4>
+                        <span className={styles.recommendCategory}>{item.category}</span>
+                      </div>
+                      <div className={styles.matchBadge}>{item.match}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Main Content Flow */}
+      <div className={styles.mainContent}>
+
+        {/* Club Discovery */}
+
+        {/* Feature Events */}
+        <div className={styles.sectionWrapper}>
+          <div className={styles.announcementSection}>
+            <div className={styles.sectionHeader}>
+              <h2>Feature Events</h2>
+              {/* <div className={styles.filterTabs}>
+                {["All", "Competition", "Workshop", "Talk"].map((filter) => (
+                  <div
+                    key={filter}
+                    className={`${styles.filterTab} ${activeEventFilter === filter ? styles.activeFilterTab : ""}`}
+                    onClick={() => setActiveEventFilter(filter)}
+                  >
+                    {filter}
+                  </div>
+                ))}
+              </div> */}
+
+              <div className={styles.carouselControls}>
+                <button
+                  className={styles.carouselNavBtn}
+                  onClick={() => setCurrentFeatureEventIndex(prev => prev === 0 ? (featureEvents.length > 0 ? featureEvents.length : announcements.length) - 1 : prev - 1)}
+                  aria-label="Previous"
+                >
+                  <ChevronLeft size={20} />
+                </button>
+                <div className={styles.carouselIndicators}>
+                  {(featureEvents.length > 0 ? featureEvents : announcements).map(
+                    (_, index) => (
+                      <span
+                        key={index}
+                        className={`${styles.indicator} ${currentFeatureEventIndex === index
+                          ? styles.activeIndicator
+                          : ""
+                          }`}
+                        onClick={() => setCurrentFeatureEventIndex(index)}
+                      ></span>
+                    )
+                  )}
+                </div>
+                <button
+                  className={styles.carouselNavBtn}
+                  onClick={() => setCurrentFeatureEventIndex(prev => (prev + 1) % (featureEvents.length > 0 ? featureEvents.length : announcements.length))}
+                  aria-label="Next"
+                >
+                  <ChevronRight size={20} />
+                </button>
+              </div>
+            </div>
+
+            <div className={styles.linkedInCarousel}>
+              <div
+                className={styles.linkedInSlides}
+                style={{ transform: `translateX(-${currentFeatureEventIndex * 100}%)` }}
+              >
+                {(featureEvents.length > 0 ? featureEvents : announcements).map(
+                  (event, index) => (
+                    <div key={index} className={styles.linkedInCard}>
+                      <div className={styles.linkedInImageContainer}>
+                        <img
+                          src={event.image || event.banner || DadaBhai}
+                          alt={event.title}
+                          className={styles.linkedInImage}
+                        />
+                      </div>
+                      <div className={styles.linkedInContent}>
+                        <div className={styles.linkedInHeader}>
+                          <h3 className={styles.linkedInTitle}>{event.title}</h3>
+                          <span className={styles.linkedInDate}>{event.date || "Coming Soon"}</span>
+                        </div>
+                        <p className={styles.linkedInDescription}>
+                          {event.description || event.content || "Join us for this exciting event!"}
                         </p>
-                        <div className={styles.announcementFooter}>
-                          <span className={styles.announcementFrom}>
-                            Feature Event
-                          </span>
-                          <span className={styles.announcementTime}>
-                            {new Date(event.date).toLocaleDateString()}
-                          </span>
+                        <div className={styles.announcementFooter} style={{ marginTop: 'auto', paddingTop: '1rem' }}>
+                          {/* <button
+                            className={styles.registerBtn}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              window.open(event.registerLink || '#', '_blank');
+                            }}
+                          >
+                            Register Now
+                          </button> */}
+                          {/* <button className={styles.infoBtn}>More Info</button> */}
                         </div>
                       </div>
                     </div>
-                  ))
-                : announcements.map((announcement, index) => (
-                    // Existing announcement rendering code
-                    <div
-                      key={index}
-                      className={`${styles.announcementCard} ${
-                        styles[`priority${announcement.priority}`]
-                      }`}
-                      onClick={() => handleAnnouncementClick(announcement)}
+                  )
+                )}
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        {/* Expanded Calendar Section */}
+        <div className={styles.sectionWrapper}>
+          <div className={styles.expandedCalendarSection}>
+            <div className={styles.sectionHeader}>
+              <h2>Campus Calendar & Events</h2>
+            </div>
+
+            <div className={styles.calendarContainer}>
+              {/* Left Side - Calendar Grid */}
+              <div className={styles.calendarGridWrapper}>
+                <div className={styles.calendarHeader}>
+                  <div className={styles.monthSelector}>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handlePrevMonth();
+                      }}
+                      className={styles.navButton}
                     >
-                      <div className={styles.announcementImageContainer}>
-                        <img
-                          src={announcement.image || "/placeholder.svg"}
-                          alt={announcement.title}
-                          className={styles.announcementImage}
-                        />
-                        {announcement.priority === "high" && (
-                          <div className={styles.announcementBadge}>
-                            Important
+                      <ChevronLeft size={20} />
+                    </button>
+                    <div className={styles.currentMonth}>
+                      {currentMonth} {currentYear}
+                    </div>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleNextMonth();
+                      }}
+                      className={styles.navButton}
+                    >
+                      <ChevronRight size={20} />
+                    </button>
+                  </div>
+                </div>
+                <div className={styles.calendarGrid}>
+                  {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => (
+                    <div key={day} className={styles.calendarDayName}>
+                      {day}
+                    </div>
+                  ))}
+                  {renderCalendarDays()}
+                </div>
+              </div>
+
+              {/* Right Side - Important Dates & Events */}
+              <div className={styles.importantDatesWrapper}>
+                <h3 className={styles.importantDatesTitle}>Important Dates</h3>
+                <div className={styles.eventsList}>
+                  {featureEvents && featureEvents.length > 0 ? (
+                    featureEvents.slice(0, 5).map((event, index) => (
+                      <div key={index} className={styles.eventItem}>
+                        <div className={styles.eventDate}>
+                          <div className={styles.eventDay}>
+                            {new Date(event.date || event.start_date).getDate()}
                           </div>
-                        )}
+                          <div className={styles.eventMonth}>
+                            {new Date(event.date || event.start_date).toLocaleDateString('en-US', { month: 'short' })}
+                          </div>
+                        </div>
+                        <div className={styles.eventDetails}>
+                          <h4 className={styles.eventName}>{event.title}</h4>
+                          <p className={styles.eventTime}>
+                            {event.time || new Date(event.start_date).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
+                          </p>
+                          <p className={styles.eventLocation}>
+                            {event.location || 'Campus'}
+                          </p>
+                        </div>
                       </div>
-                      <div className={styles.announcementCardContent}>
-                        {announcement.title && (
-                          <h3 className={styles.announcementTitle}>
-                            {announcement.title}
-                          </h3>
-                        )}
-                        <p className={styles.announcementContent}>
-                          {announcement.content}
-                        </p>
-                        <div className={styles.announcementFooter}>
-                          <span className={styles.announcementFrom}>
-                            {announcement.from}
-                          </span>
-                          <span className={styles.announcementTime}>
-                            {announcement.messageTime}
-                          </span>
+                    ))
+                  ) : (
+                    <div className={styles.noEvents}>
+                      <Calendar size={48} style={{ color: '#cbd5e1', marginBottom: '1rem' }} />
+                      <p>No upcoming events</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Combined Highlights Section: Achievements & News */}
+        <div className={styles.sectionWrapper}>
+          <div className={styles.newsSection}>
+            <div className={styles.sectionHeader}>
+              <div className={styles.highlightTabs}>
+                <button
+                  className={`${styles.highlightTab} ${activeHighlightTab === 'achievements' ? styles.activeHighlightTab : ''}`}
+                  onClick={() => setActiveHighlightTab('achievements')}
+                >
+                  Student Achievements
+                </button>
+                <button
+                  className={`${styles.highlightTab} ${activeHighlightTab === 'news' ? styles.activeHighlightTab : ''}`}
+                  onClick={() => setActiveHighlightTab('news')}
+                >
+                  News & Views
+                </button>
+              </div>
+
+              <div className={styles.carouselControls}>
+                <button
+                  className={styles.carouselNavBtn}
+                  onClick={() => {
+                    if (activeHighlightTab === 'achievements') {
+                      setCurrentAchievementIndex(prev => prev === 0 ? achievements.length - 1 : prev - 1);
+                    } else {
+                      setCurrentNewsIndex(prev => prev === 0 ? linkedInPosts.length - 1 : prev - 1);
+                    }
+                  }}
+                  aria-label="Previous"
+                >
+                  <ChevronLeft size={20} />
+                </button>
+                <div className={styles.carouselIndicators}>
+                  {(activeHighlightTab === 'achievements' ? achievements : linkedInPosts).map((_, index) => (
+                    <span
+                      key={index}
+                      className={`${styles.indicator} ${(activeHighlightTab === 'achievements' ? currentAchievementIndex : currentNewsIndex) === index ? styles.activeIndicator : ''}`}
+                      onClick={() => activeHighlightTab === 'achievements' ? setCurrentAchievementIndex(index) : setCurrentNewsIndex(index)}
+                    ></span>
+                  ))}
+                </div>
+                <button
+                  className={styles.carouselNavBtn}
+                  onClick={() => {
+                    if (activeHighlightTab === 'achievements') {
+                      setCurrentAchievementIndex(prev => (prev + 1) % achievements.length);
+                    } else {
+                      setCurrentNewsIndex(prev => (prev + 1) % linkedInPosts.length);
+                    }
+                  }}
+                  aria-label="Next"
+                >
+                  <ChevronRight size={20} />
+                </button>
+              </div>
+            </div>
+
+            <div className={styles.linkedInCarousel}>
+              {activeHighlightTab === 'achievements' ? (
+                <div className={styles.linkedInSlides} style={{ transform: `translateX(-${currentAchievementIndex * 100}%)` }}>
+                  {achievements.map((achievement, index) => (
+                    <div key={index} className={styles.linkedInCard}>
+                      <div className={styles.linkedInImageContainer}>
+                        <img src={achievement.image} alt={achievement.title} className={styles.linkedInImage} />
+                      </div>
+                      <div className={styles.linkedInContent}>
+                        <div className={styles.linkedInHeader}>
+                          <h3 className={styles.linkedInTitle}>{achievement.title}</h3>
+                          <span className={styles.linkedInDate}>{achievement.date}</span>
+                        </div>
+                        <p className={styles.linkedInDescription}>{achievement.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className={styles.linkedInSlides} style={{ transform: `translateX(-${currentNewsIndex * 100}%)` }}>
+                  {linkedInPosts.map((post, index) => (
+                    <div key={index} className={styles.linkedInCard}>
+                      <div className={styles.linkedInImageContainer}>
+                        <img src={post.image} alt={post.title} className={styles.linkedInImage} />
+                      </div>
+                      <div className={styles.linkedInContent}>
+                        <div className={styles.linkedInHeader}>
+                          <h3 className={styles.linkedInTitle}>{post.title}</h3>
+                          <span className={styles.linkedInDate}>{post.date}</span>
+                        </div>
+                        <p className={styles.linkedInDescription}>{post.description}</p>
+                        <div className={styles.linkedInFooter}>
+                          <a
+                            href={post.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.linkedInButton}
+                          >
+                            View on LinkedIn
+                          </a>
                         </div>
                       </div>
                     </div>
                   ))}
-            </div>
-          </div>
-        </div>
-
-        <div className={styles.metricsSection}>
-          <div className={styles.metricCardsGrid}>
-            <div
-              onClick={redirectToClubs}
-              className={`${styles.metricCard} ${styles.card1}`}
-            >
-              <div className={styles.cardContent}>
-                <div className={styles.cardInfo}>
-                  <h2 className={styles.cardCount}>{entityCounts.club}</h2>
-                  <div className={styles.cardCategory}>CO-CURRICULAR</div>
-                  <p className={styles.cardTitle}>Club</p>
-                </div>
-                <div className={styles.cardIconContainer}>
-                  <div className={styles.iconCircle}>
-                    <Flag className={styles.cardIcon} />
-                  </div>
-                </div>
-              </div>
-              <div className={styles.cardShine}></div>
-            </div>
-
-            <div
-              onClick={redirectToCommunities}
-              className={`${styles.metricCard} ${styles.card2}`}
-            >
-              <div className={styles.cardContent}>
-                <div className={styles.cardInfo}>
-                  <h2 className={styles.cardCount}>{entityCounts.community}</h2>
-                  <div className={styles.cardCategory}>CO-CURRICULAR</div>
-                  <p className={styles.cardTitle}>Community</p>
-                </div>
-                <div className={styles.cardIconContainer}>
-                  <div className={styles.iconCircle}>
-                    <Users className={styles.cardIcon} />
-                  </div>
-                </div>
-              </div>
-              <div className={styles.cardShine}></div>
-            </div>
-
-            <div
-              onClick={redirectToDepartmentSociety}
-              className={`${styles.metricCard} ${styles.card3}`}
-            >
-              <div className={styles.cardContent}>
-                <div className={styles.cardInfo}>
-                  <h2 className={styles.cardCount}>
-                    {entityCounts.departmentSociety}
-                  </h2>
-                  <div className={styles.cardCategory}>CO-CURRICULAR</div>
-                  <p className={styles.cardTitle}>Department Society</p>
-                </div>
-                <div className={styles.cardIconContainer}>
-                  <div className={styles.iconCircle}>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className={styles.cardIcon}
-                    >
-                      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                      <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                    </svg>
-                  </div>
-                </div>
-              </div>
-              <div className={styles.cardShine}></div>
-            </div>
-
-            <div
-              onClick={redirectToProfessionalSociety}
-              className={`${styles.metricCard} ${styles.card4}`}
-            >
-              <div className={styles.cardContent}>
-                <div className={styles.cardInfo}>
-                  <h2 className={styles.cardCount}>
-                    {entityCounts.professionalSociety}
-                  </h2>
-                  <div className={styles.cardCategory}>
-                    PROFESSIONAL SOCIETY
-                  </div>
-                  <p className={styles.cardTitle}>Student Chapters</p>
-                </div>
-                <div className={styles.cardIconContainer}>
-                  <div className={styles.iconCircle}>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className={styles.cardIcon}
-                    >
-                      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-                      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-                    </svg>
-                  </div>
-                </div>
-              </div>
-              <div className={styles.cardShine}></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className={styles.contentGridSecond}>
-        <div className={styles.calendarSection}>
-          <div
-            className={styles.calendarHeader}
-            onClick={() => setShowCalendarModal(true)}
-          >
-            <div className={styles.monthSelector}>
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handlePrevMonth();
-                }}
-                className={styles.monthButton}
-              >
-                <ChevronLeft size={20} />
-              </button>
-              <h2>
-                {currentMonth} {currentYear}
-              </h2>
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleNextMonth();
-                }}
-                className={styles.monthButton}
-              >
-                <ChevronRight size={20} />
-              </button>
-            </div>
-            <div className={styles.calendarIcon}>
-              <Calendar size={18} />
-            </div>
-          </div>
-
-          <div className={styles.calendarGrid}>
-            {daysOfWeek.map((day) => (
-              <div key={day} className={styles.dayHeader}>
-                {day}
-              </div>
-            ))}
-
-            {calendarDays.slice(0, 35).map((day, index) => (
-              <div
-                key={index}
-                className={`${styles.calendarDay} ${
-                  !day.current ? styles.otherMonth : ""
-                } ${day.events.length > 0 ? styles.hasEvents : ""}`}
-                onClick={() => day.events.length > 0 && handleDateClick(day)}
-              >
-                <span className={styles.dayNumber}>{day.day}</span>
-                {day.events.length > 0 && (
-                  <div className={styles.eventIndicators}>
-                    {day.events.slice(0, 3).map((event, i) => (
-                      <span
-                        key={i}
-                        className={styles.eventDot}
-                        style={{ backgroundColor: event.color }}
-                        title={event.entity_type}
-                      ></span>
-                    ))}
-                    {day.events.length > 3 && (
-                      <span className={styles.moreEvents}>
-                        +{day.events.length - 3}
-                      </span>
-                    )}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className={styles.tabsSection}>
-          <div className={styles.tabsHeader}>
-            <div
-              className={`${styles.tab} ${
-                activeTab === "announcement" ? styles.activeTab : ""
-              }`}
-              onClick={() => setActiveTab("announcement")}
-            >
-              <MessageCircle size={16} />
-              <span>Announcements</span>
-            </div>
-          </div>
-
-          <div className={styles.tabContent}>
-            <div className={styles.categoryFilters}>
-              <div
-                className={`${styles.categoryButton} ${
-                  activeCategory === "all" ? styles.activeCategory : ""
-                }`}
-                onClick={() => setActiveCategory("all")}
-              >
-                All ({publicNotifications.length})
-                {publicNotifications.filter((n) => !n.is_read).length > 0 && (
-                  <span className={styles.unreadBadge}>
-                    {publicNotifications.filter((n) => !n.is_read).length}
-                  </span>
-                )}
-              </div>
-
-              {availableCategories.map((category) => (
-                <div
-                  key={category}
-                  className={`${styles.categoryButton} ${
-                    activeCategory === category ? styles.activeCategory : ""
-                  }`}
-                  onClick={() => setActiveCategory(category)}
-                >
-                  {category} (
-                  {
-                    publicNotifications.filter((n) => n.category === category)
-                      .length
-                  }
-                  )
-                  {publicNotifications.filter(
-                    (n) => n.category === category && !n.is_read
-                  ).length > 0 && (
-                    <span className={styles.unreadBadge}>
-                      {
-                        publicNotifications.filter(
-                          (n) => n.category === category && !n.is_read
-                        ).length
-                      }
-                    </span>
-                  )}
-                </div>
-              ))}
-            </div>
-
-            <div className={styles.announcementTabContent}>
-              {activeCategory === "all" ? (
-                publicNotifications.length > 0 ? (
-                  publicNotifications.map((notification, index) => (
-                    <div
-                      key={index}
-                      className={`${styles.announcementTabItem} ${
-                        !notification.is_read ? styles.unreadItem : ""
-                      }`}
-                    >
-                      <div className={styles.announcementTabHeader}>
-                        <h3>
-                          {!notification.is_read && (
-                            <span className={styles.newIndicator}>NEW</span>
-                          )}
-                          {/* {notification.message?.slice(0, 20)} */}
-                        </h3>
-                        <span className={styles.publicNotificationBadge}>
-                          {notification?.category}
-                        </span>
-                      </div>
-
-                      <div
-                        style={{ fontFamily: "sans-serif" }}
-                        className={styles.announcementTabDescription}
-                        dangerouslySetInnerHTML={{
-                          __html: notification.message,
-                        }}
-                      />
-
-                      <div className={styles.announcementTabFooter}>
-                        <span>
-                          {" "}
-                          {getTimeDifference(notification.created_at)}
-                        </span>
-                        <button className={styles.viewDetailsButton}>
-                          End Date: {notification?.end_date}
-                        </button>{" "}
-                      </div>
-                    </div>
-                  ))
-                ) : (
-                  <div className={styles.announcementTabItem}>
-                    <div className={styles.announcementTabHeader}>
-                      <h3>No announcements</h3>
-                    </div>
-                    <p className={styles.announcementTabDescription}>
-                      There are no announcements at this time.
-                    </p>
-                  </div>
-                )
-              ) : publicNotifications.filter(
-                  (n) => n.category === activeCategory
-                ).length > 0 ? (
-                publicNotifications
-                  .filter(
-                    (notification) => notification.category === activeCategory
-                  )
-                  .map((notification, index) => (
-                    <div
-                      key={index}
-                      className={`${styles.announcementTabItem} ${
-                        !notification.is_read ? styles.unreadItem : ""
-                      }`}
-                    >
-                      <div className={styles.announcementTabHeader}>
-                        <h3>
-                          {!notification.is_read && (
-                            <span className={styles.newIndicator}>NEW</span>
-                          )}
-                          {/* {notification.message?.slice(0, 20)} */}
-                        </h3>
-                        <span className={styles.publicNotificationBadge}>
-                          {notification?.category}
-                        </span>
-                      </div>
-
-                      <div
-                        style={{ fontFamily: "sans-serif" }}
-                        className={styles.announcementTabDescription}
-                        dangerouslySetInnerHTML={{
-                          __html: notification.message,
-                        }}
-                      />
-
-                      <div className={styles.announcementTabFooter}>
-                        <span>
-                          {" "}
-                          {getTimeDifference(notification.created_at)}
-                        </span>
-                        <button className={styles.viewDetailsButton}>
-                          End Date: {notification?.end_date}
-                        </button>
-                      </div>
-                    </div>
-                  ))
-              ) : (
-                <div className={styles.announcementTabItem}>
-                  <div className={styles.announcementTabHeader}>
-                    <h3>No announcements in this category</h3>
-                  </div>
-                  <p className={styles.announcementTabDescription}>
-                    There are no announcements at this time.
-                  </p>
                 </div>
               )}
             </div>
           </div>
         </div>
 
-        <div className={styles.discussionSection}>
-          <div className={styles.sectionHeader}>
-            <h2>Discussion Forum</h2>
-          </div>
-
-          <div className={styles.discussionList}>
-            {discussions.map((discussion, index) => (
-              <div key={index} className={styles.discussionItem}>
-                <button
-                  className={`${styles.discussionButton} ${
-                    activeAccordion === index ? styles.active : ""
-                  }`}
-                  onClick={() => toggleAccordion(index)}
-                >
-                  <span className={styles.discussionTitle}>
-                    {discussion.title}
-                  </span>
-                  <div className={styles.discussionMeta}>
-                    <div className={styles.participantAvatars}>
-                      {discussion.participants.map((letter, i) => (
-                        <div
-                          key={i}
-                          className={styles.avatar}
-                          style={{ backgroundColor: getRandomColor() }}
-                        >
-                          {letter}
-                        </div>
-                      ))}
-                      {discussion.additionalCount > 0 && (
-                        <span className={styles.additionalCount}>
-                          +{discussion.additionalCount}
-                        </span>
-                      )}
-                    </div>
-                    <span className={styles.accordionIcon}>
-                      {activeAccordion === index ? (
-                        <ChevronUp size={18} />
-                      ) : (
-                        <ChevronDown size={18} />
-                      )}
-                    </span>
-                  </div>
-                </button>
-                {activeAccordion === index && (
-                  <div className={styles.discussionContent}>
-                    <p>{discussion.content}</p>
-                    <button className={styles.joinButton}>
-                      Join Discussion
-                    </button>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className={styles.newsSection}>
-          <div className={styles.sectionHeader}>
-            <h2>News & Views</h2>
-            <div className={styles.carouselControls}>
-              <div className={styles.carouselIndicators}>
-                {(newsAndViews.length > 0 ? newsAndViews : newsItems).map(
-                  (_, index) => (
-                    <span
-                      key={index}
-                      className={`${styles.indicator} ${
-                        currentNewsIndex === index ? styles.activeIndicator : ""
-                      }`}
-                      onClick={() => setCurrentNewsIndex(index)}
-                    ></span>
-                  )
-                )}
-              </div>
+        <div className={styles.sectionWrapper}>
+          <div className={styles.clubDiscoverySection}>
+            <div className={styles.marqueeHeader}>
+              <h3 className={styles.sectionTitle}>Trending Clubs</h3>
+              <button className={styles.viewAllLink} onClick={() => window.location.href = '/clubs'}>Explore All Clubs</button>
             </div>
-          </div>
 
-          <div
-            className={styles.newsCarousel}
-            onMouseEnter={() => setIsHovering(true)}
-            onMouseLeave={() => setIsHovering(false)}
-          >
-            <div
-              className={styles.newsSlides}
-              style={{ transform: `translateX(-${currentNewsIndex * 100}%)` }}
-            >
-              {newsAndViews.length > 0
-                ? newsAndViews.map((news, index) => (
-                    <div key={index} className={styles.newsCard}>
-                      <div className={styles.newsImageContainer}>
-                        {news.image ? (
-                          <img
-                            src={news.image_url || "/placeholder.svg"}
-                            alt={news.title}
-                            className={styles.newsImage}
-                          />
-                        ) : (
-                          <img
-                            src={news?.image_url || "/placeholder.svg"}
-                            alt="Placeholder"
-                            className={styles.newsImage}
-                          />
-                        )}
-                        <div className={styles.newsCategory}>
-                          {news.category}
-                        </div>
-                      </div>
-                      <div className={styles.newsCardContent}>
-                        <h3 className={styles.newsTitle}>{news.title}</h3>
-                        <p className={styles.newsContent}>{news.content}</p>
-                        <div className={styles.newsFooter}>
-                          <span className={styles.newsDate}>
-                            {new Date(news.start_date).toLocaleDateString()}
-                          </span>
-                          <button className={styles.readMoreButton}>
-                            Read More
-                          </button>
-                        </div>
-                      </div>
+            <div className={styles.clubListMarquee}>
+              {/* Duplicate the list for seamless loop mapping */}
+              {[...trendingClubs, ...trendingClubs].map((club, index) => (
+                <div key={`${club.id}-${index}`} className={styles.clubCardMarquee}>
+                  <div className={styles.clubImageMarquee} style={{
+                    background: club.logo ? 'none' : `linear-gradient(45deg, ${['#4f46e5', '#ec4899', '#10b981', '#f59e0b', '#3b82f6'][index % 5]}, #ffffff22)`,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '3rem',
+                    overflow: 'hidden'
+                  }}>
+                    {club.logo ? (
+                      <img src={club.logo} alt={club.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    ) : (
+                      club.icon || (club.category === 'Tech' ? '💻' : club.category === 'Communication & Media' ? '📢' : club.category === 'Robotics' ? '🤖' : '🌍')
+                    )}
+                  </div>
+                  <div className={styles.clubInfoMarquee}>
+                    <h4 className={styles.clubNameMarquee}>{club.name}</h4>
+                    <div className={styles.clubMetaMarquee}>
+                      <span className={styles.clubMembersMarquee}>
+                        <Users size={14} /> {club.members}
+                      </span>
+                      <span className={styles.clubCategoryMarquee}>{club.category}</span>
                     </div>
-                  ))
-                : // Use the mock news items as fallback if no data from API
-                  newsItems.map((news, index) => (
-                    <div key={index} className={styles.newsCard}>
-                      <div className={styles.newsImageContainer}>
-                        <img
-                          src={
-                            news.image ||
-                            "/placeholder.svg?height=300&width=400" ||
-                            "/placeholder.svg"
-                          }
-                          alt={news.title}
-                          className={styles.newsImage}
-                        />
-                        <div className={styles.newsCategory}>
-                          {news.category}
-                        </div>
-                      </div>
-                      <div className={styles.newsCardContent}>
-                        <h3 className={styles.newsTitle}>{news.title}</h3>
-                        <p className={styles.newsContent}>{news.content}</p>
-                        <div className={styles.newsFooter}>
-                          <span className={styles.newsDate}>{news.date}</span>
-                          <button className={styles.readMoreButton}>
-                            Read More
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
+                  </div>
+                  <button className={styles.joinClubBtnMarquee}>
+                    Join Now <ArrowRight size={16} />
+                  </button>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -1308,16 +1367,14 @@ const NewDashboard = () => {
                   {calendarDays.map((day, index) => (
                     <div
                       key={index}
-                      className={`${styles.modalCalendarDay} ${
-                        !day.current ? styles.modalOtherMonth : ""
-                      } 
-                        ${day.events.length > 0 ? styles.modalHasEvents : ""} 
-                        ${
-                          selectedDate &&
+                      className={`${styles.modalCalendarDay} ${!day.current ? styles.modalOtherMonth : ""
+                        }
+                        ${day.events.length > 0 ? styles.modalHasEvents : ""}
+                        ${selectedDate &&
                           selectedDate.day === day.day &&
                           selectedDate.month === day.month
-                            ? styles.modalSelectedDay
-                            : ""
+                          ? styles.modalSelectedDay
+                          : ""
                         }`}
                       onClick={() => setSelectedDate(day)}
                     >
@@ -1354,11 +1411,10 @@ const NewDashboard = () => {
                     selectedDate.events.map((event) => (
                       <div
                         key={event.id}
-                        className={`${styles.eventItem} ${
-                          selectedEvent?.id === event.id
-                            ? styles.selectedEvent
-                            : ""
-                        }`}
+                        className={`${styles.eventItem} ${selectedEvent?.id === event.id
+                          ? styles.selectedEvent
+                          : ""
+                          }`}
                         onClick={() => handleEventClick(event)}
                       >
                         <div className={styles.eventHeader}>
@@ -1405,9 +1461,7 @@ const NewDashboard = () => {
                                 </span>
                               </div>
                             </div>
-                            <button className={styles.viewDetailsButton}>
-                              View Details
-                            </button>
+
                           </div>
                         )}
                       </div>
@@ -1459,16 +1513,16 @@ const NewDashboard = () => {
                 <div className={styles.announcementModalInfo}>
                   {(selectedAnnouncement.date ||
                     selectedAnnouncement.messageTime) && (
-                    <div className={styles.announcementModalInfoItem}>
-                      <Calendar size={18} />
-                      <span>
-                        {selectedAnnouncement.date ||
-                          new Date(
-                            selectedAnnouncement.messageTime
-                          ).toLocaleDateString()}
-                      </span>
-                    </div>
-                  )}
+                      <div className={styles.announcementModalInfoItem}>
+                        <Calendar size={18} />
+                        <span>
+                          {selectedAnnouncement.date ||
+                            new Date(
+                              selectedAnnouncement.messageTime
+                            ).toLocaleDateString()}
+                        </span>
+                      </div>
+                    )}
                   {selectedAnnouncement.time && (
                     <div className={styles.announcementModalInfoItem}>
                       <Clock size={18} />
@@ -1496,7 +1550,7 @@ const NewDashboard = () => {
                   <span>{selectedAnnouncement.from || "Feature Event"}</span>
                 </div>
 
-                {selectedAnnouncement.registerLink && (
+                {/* {selectedAnnouncement.registerLink && (
                   <a
                     href={selectedAnnouncement.registerLink}
                     target="_blank"
@@ -1505,7 +1559,7 @@ const NewDashboard = () => {
                   >
                     Register Now
                   </a>
-                )}
+                )} */}
               </div>
             </div>
           </div>

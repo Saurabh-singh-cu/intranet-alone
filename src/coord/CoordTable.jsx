@@ -15,23 +15,23 @@ const CoordTable = () => {
   useEffect(() => {
     const userData = JSON.parse(localStorage.getItem("user"))
     const id = userData?.department_id || null
-    console.log(id, "TTTTT")
+   
     setDeptId(id)
   }, [])
 
   useEffect(() => {
     if (!deptId) {
-      console.log("Skipping API call because deptId is null")
+     
       return
     }
     const fetchData = async () => {
       try {
-        console.log("Making API call with deptId:", deptId)
+       
         const response = await apiClient.get(`proposed_calendar_by_department/${deptId}/`)
         setData(Array.isArray(response.data) ? response.data : [])
       } catch (error) {
         setError("Failed to fetch data")
-        console.log(error, "VVV")
+      
       } finally {
         setLoading(false)
       }

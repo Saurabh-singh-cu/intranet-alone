@@ -83,13 +83,13 @@ const PostEvents = () => {
         `/event_entry_request_list_for_faculty/?reg_id=${regId}`
       );
 
-      console.log("Events response:", response);
+    
       if (response.status === 200) {
         const data = response.data;
         const filterData = data.filter(
           (item) => item?.file_status === "Submitted To Department"
         );
-        console.log("Filtered events:", filterData);
+      
         setEvents(filterData);
       }
     } catch (error) {
@@ -271,10 +271,10 @@ const PostEvents = () => {
         }
       });
 
-      // Debug: Check FormData contents
-      console.log("FormData contents:");
+     
+    
       for (const [key, value] of submitFormData.entries()) {
-        console.log(`${key}:`, value);
+       
       }
 
       const response = await apiClient.post(
@@ -287,7 +287,7 @@ const PostEvents = () => {
         }
       );
 
-      console.log("Submit response:", response);
+    
 
       if (response.status === 201 || response.status === 200) {
         setShowSuccess(true);
@@ -368,7 +368,7 @@ const PostEvents = () => {
           const response = await apiClient.get(
             `postevents/by-reg-id/${regId}/`
           );
-          console.log("Post events response:", response);
+        
           if (response.status === 200) {
             setPostEvents(response.data);
           }

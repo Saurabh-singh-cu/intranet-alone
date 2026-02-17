@@ -92,7 +92,7 @@ const PublishYourEvent = () => {
 
       for (const regId of regIds) {
         try {
-          console.log(`Fetching events for reg_id: ${regId}`);
+         
           const response = await apiClient.get(
             `event_entry_request_list_for_faculty/?reg_id=${regId}`
           );
@@ -244,7 +244,7 @@ const PublishYourEvent = () => {
       });
 
       showNotification("success", "Event published successfully!");
-      console.log("Update successful:", response.data);
+    
 
       // Reset form after successful submission
       setFormData({

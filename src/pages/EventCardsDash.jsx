@@ -176,7 +176,7 @@ const EventCardsDash = ({ commity }) => {
 
   useEffect(() => {
     const getuser = JSON.parse(localStorage.getItem("user"))
-    console.log(getuser, "USER NAME")
+   
     if (getuser && getuser.role_name === "Faculty Advisory") {
       setUserDetail(getuser)
     }

@@ -36,7 +36,7 @@ const MediaApprove = () => {
       setRequests([]);
 
       for (const regId of regIds) {
-        console.log(`Fetching data for reg_id: ${regId}`);
+      
 
         try {
           const response = await apiClient.get(

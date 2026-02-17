@@ -36,23 +36,23 @@ const InfoCard = () => {
       const regId =
         userData.secretary_details[0].reg_id ||
         userData.faculty_advisory_details[0].reg_id;
-      console.log(regId, "EEEEEEEEEEEEEEEEEEEEE");
+     
 
       if (!userRoleId || !entId) {
         console.warn("Missing user role or entity ID");
         return;
       }
 
-      // Send as a POST request in the body
+      
       const response = await apiClient.post("/get-push-notifications/", {
         role_id: [userRoleId],
         entity_type_id: [entId],
       });
 
-      console.log(response?.data, "NOTIFICATION DATA");
+    
       setNotificationData(response?.data);
 
-      // Extract unique categories
+      
       const allCategories = response?.data.reduce((acc, item) => {
         if (item.category) {
           const cats = item.category.split(",");
@@ -76,7 +76,7 @@ const InfoCard = () => {
     try {
       await apiClient.patch(`/update-notification/${id}/`, { is_read: true });
 
-      // Update local state so UI reflects the change
+     
       setNotificationData((prev) =>
         prev.map((item) => (item.id === id ? { ...item, is_read: true } : item))
       );
@@ -107,7 +107,7 @@ const InfoCard = () => {
     setIsModalOpen(false);
   };
 
-  // Group notifications by date
+ 
   const groupByDate = (notifications) => {
     const grouped = {};
 
@@ -122,7 +122,7 @@ const InfoCard = () => {
     return grouped;
   };
 
-  // Filter notifications by category
+
   const getFilteredNotifications = (category) => {
     if (category === "all") {
       return notificationData;
@@ -138,19 +138,19 @@ const InfoCard = () => {
     );
   };
 
-  // Get count of notifications by category
+  
   const getNotificationCount = (category) => {
     return getFilteredNotifications(category).length;
   };
 
-  // Get notifications for display in the card
+ 
   const getDisplayNotifications = () => {
     const filtered = getFilteredNotifications(activeCategory);
-    return filtered.slice(0, 5); // Show only 5 notifications in the card
+    return filtered.slice(0, 5); 
   };
 
   const getFirstNWordsFromHTML = (htmlString) => {
-    // First, strip all tags to count words safely
+    
     const tempElement = document.createElement("div");
     tempElement.innerHTML = htmlString;
     const textContent = tempElement.textContent || tempElement.innerText || "";
@@ -166,7 +166,7 @@ const InfoCard = () => {
       const regId = userData?.secretary_details[0]?.reg_id;
       const response = await apiClient.get(`/event_analytics?reg_id=${regId}`);
       setPie(response?.data);
-      console.log(response?.data, "TTTTTTTTTTTTTTTTTTTTTTTTTT");
+    
     } catch (error) {
       console.log(error);
       setLoading(false);
@@ -182,7 +182,7 @@ const InfoCard = () => {
 
         const allCommityMember = [];
         for (const regId of regIds) {
-          console.log(`Fetching data for reg_id: ${regId}`);
+          
 
           const response = await apiClient.get(
             `entity-registration-detailed-page/?reg_id=${regId}`
@@ -197,7 +197,7 @@ const InfoCard = () => {
           setCommity(allCommityMember); // Only update if data is different
         }
 
-        console.log(allCommityMember, "[commityMember]");
+       
       } catch (error) {
         console.error("Error fetching data:", error);
       }

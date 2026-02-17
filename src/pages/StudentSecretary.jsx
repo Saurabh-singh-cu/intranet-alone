@@ -51,7 +51,7 @@ const StudentSecretary = () => {
   useEffect(() => {
     const getuser = JSON.parse(localStorage.getItem("user"));
     setUserName(getuser);
-    console.log(getuser, "USER NAME");
+  
     dashboardCardCount();
   }, []);
 
